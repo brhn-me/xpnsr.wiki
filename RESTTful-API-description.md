@@ -59,7 +59,7 @@ A really short version of an overview for the RESTful Web API could be:
 </details>
 
 ---
-This API serves as the foundational layer for our project, paving the way for future enhancements through budgeting and reporting APIs. Designed to cater to both mobile app and web frontend functionalities, it empowers users to grant anonymous access to their data. With explicit user permission, this data becomes exportable through the API, facilitating in-depth data analysis such as assessing living costs or tracking inflation in specific regions.
+This API serves as the basic layer for our project. In future we will enhance it through budgeting and reporting APIs. It will serve both mobile app and web frontend. In future, users will be allowed to grant anonymous access to their data. With explicit user permission, this data will become exportable through the export API, facilitating in-depth data analysis such as assessing living costs or tracking inflation in specific regions.
 
 
 ### TransactionDTO Object
