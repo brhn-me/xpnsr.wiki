@@ -93,7 +93,6 @@ The `TransactionDTO` is a data transfer object representing the details of a tra
   - `201 Created`: Returns the created transaction.
   - `400 Bad Request`: Transaction already has an ID or other validation errors.
 
-  ```
 
 #### 2. Update an Existing Transaction
 - **Endpoint**: `PUT /transactions/{id}`
