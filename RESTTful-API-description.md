@@ -386,24 +386,6 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-An API that resembles the functionality of XPNSR is the Expensify API.
-Expensify API Overview:
-Functionality Provided by Expensify API:
-Expense Tracking:
-The Expensify API allows users to track and manage expenses efficiently, similar to the core functionality of XPNSR.
-Receipt Capture:
-Like XPNSR, Expensify offers the ability to capture and store receipts digitally, making it convenient for users to manage their travel expenses.
-Report Generation:
-Expensify provides functionalities for generating detailed expense reports, summarizing travel expenses for better financial insights.
-Integration Capabilities:
-Expensify is known for its integration capabilities with various accounting and financial tools, enhancing its usability and flexibility.
-API Classification:
-The Expensify API falls under the category of CRUD REST API (Create, Read, Update, Delete Representational State Transfer). Here's the justification:
-Create, Read, Update, Delete (CRUD): The Expensify API supports operations to create new expenses, retrieve existing ones, update information, and delete records. This aligns with the typical CRUD operations associated with RESTful APIs.
-RESTful Design: The API follows RESTful principles, utilizing standard HTTP methods (GET, POST, PUT, DELETE) for interaction. This design simplifies integration and ensures a stateless communication model.
-Example Client Using Expensify API:
-One notable example of a client using the Expensify API is the Zapier integration platform. Zapier allows users to create automated workflows (Zaps) between Expensify and other applications, streamlining the expense management process. For instance, a user might set up a Zap to automatically create an entry in Expensify whenever a new expense is added to a specified project management tool.
-
 
 ---
 
