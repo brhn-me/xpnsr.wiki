@@ -60,7 +60,117 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+### Transactions API
+
+#### Base URL: `/api`
+
+#### 1. Create a New Transaction
+- **Endpoint**: `POST /transactions`
+- **Description**: Creates a new transaction.
+- **Request Body**: `TransactionDTO`
+- **Responses**:
+  - `201 Created`: Returns the created transaction.
+  - `400 Bad Request`: Transaction already has an ID or other validation errors.
+- **Sample Request**:
+  ```json
+  {
+    "date": "2022-01-01T00:00:00Z",
+    "type": "EXPENSE",
+    "primaryCategory": "Utilities",
+    "amount": 100.00
+  }
+  ```
+
+#### 2. Update an Existing Transaction
+- **Endpoint**: `PUT /transactions/{id}`
+- **Description**: Updates an existing transaction.
+- **URL Parameters**: `id` - ID of the transaction to update.
+- **Request Body**: `TransactionDTO`
+- **Responses**:
+  - `200 OK`: Returns the updated transaction.
+  - `400 Bad Request`: Validation errors or ID mismatches.
+- **Sample Request**:
+  ```json
+  {
+    "id": 1,
+    "date": "2022-01-01T00:00:00Z",
+    "type": "EXPENSE",
+    "primaryCategory": "Utilities",
+    "amount": 120.00
+  }
+  ```
+
+#### 3. Partial Update on a Transaction
+- **Endpoint**: `PATCH /transactions/{id}`
+- **Description**: Partially updates a transaction.
+- **URL Parameters**: `id` - ID of the transaction to update.
+- **Request Body**: Partial `TransactionDTO`
+- **Responses**:
+  - `200 OK`: Returns the updated transaction.
+  - `400 Bad Request`: Validation errors.
+
+#### 4. Get All Transactions
+- **Endpoint**: `GET /transactions`
+- **Description**: Retrieves all transactions.
+- **Responses**:
+  - `200 OK`: Returns a list of transactions.
+
+#### 5. Get a Specific Transaction
+- **Endpoint**: `GET /transactions/{id}`
+- **Description**: Retrieves a specific transaction by ID.
+- **URL Parameters**: `id` - ID of the transaction to retrieve.
+- **Responses**:
+  - `200 OK`: Returns the requested transaction.
+
+#### 6. Delete a Transaction
+- **Endpoint**: `DELETE /transactions/{id}`
+- **Description**: Deletes a transaction by ID.
+- **URL Parameters**: `id` - ID of the transaction to delete.
+- **Responses**:
+  - `204 No Content`: Successful deletion of the transaction.
+
+
+
+### User Management API
+
+#### Base URL: `/api/admin`
+
+#### 1. Create a New User
+- **Endpoint**: `POST /users`
+- **Description**: Creates a new user.
+- **Request Body**: `AdminUserDTO`
+- **Responses**:
+  - `201 Created`: Returns the new user.
+  - `400 Bad Request`: Login or email already in use.
+
+#### 2. Update an Existing User
+- **Endpoint**: `PUT /users`
+- **Description**: Updates an existing user.
+- **Request Body**: `AdminUserDTO`
+- **Responses**:
+  - `200 OK`: Returns the updated user.
+  - `400 Bad Request`: Email or login already in use.
+
+#### 3. Get All Users
+- **Endpoint**: `GET /users`
+- **Description**: Retrieves all users.
+- **Responses**:
+  - `200 OK`: Returns a list of users.
+
+#### 4. Get Specific User by Login
+- **Endpoint**: `GET /users/{login}`
+- **Description**: Retrieves a specific user by login.
+- **URL Parameters**: `login` - Login of the user to retrieve.
+- **Responses**:
+  - `200 OK`: Returns the requested user.
+
+#### 5. Delete a User
+- **Endpoint**: `DELETE /users/{login}`
+- **Description**: Deletes a user by login.
+- **URL Parameters**: `login` - Login of the user to delete.
+- **Responses**:
+  - `204 No Content`: Successful deletion of the user.
+
 
 ---
 
