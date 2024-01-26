@@ -60,6 +60,25 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
+### TransactionDTO Object
+
+The `TransactionDTO` is a data transfer object representing the details of a transaction. It encapsulates various properties of a transaction, including identifiers, dates, categories, and financial amounts.
+
+#### Properties
+
+| Field                | Type         | Description                               | Required |
+|----------------------|--------------|-------------------------------------------|----------|
+| `id`                 | Long         | Unique identifier for the transaction     | No       |
+| `date`               | Instant      | Date and time of the transaction          | Yes      |
+| `type`               | Enum         | Type of the transaction (e.g., INCOME, EXPENSE) | Yes |
+| `primaryCategory`    | String       | Primary category of the transaction       | Yes      |
+| `secondaryCategory`  | String       | Secondary category of the transaction     | No       |
+| `amount`             | BigDecimal   | Amount involved in the transaction       | Yes      |
+| `due`                | BigDecimal   | Due amount (if applicable)               | No       |
+| `title`              | String       | Title or brief description of the transaction | No   |
+| `description`        | String       | Detailed description of the transaction  | No       |
+| `tags`               | String       | Tags associated with the transaction      | No       |
+
 ### Transactions API
 
 #### Base URL: `/api`
