@@ -92,14 +92,7 @@ The `TransactionDTO` is a data transfer object representing the details of a tra
 - **Responses**:
   - `201 Created`: Returns the created transaction.
   - `400 Bad Request`: Transaction already has an ID or other validation errors.
-- **Sample Request**:
-  ```json
-  {
-    "date": "2022-01-01T00:00:00Z",
-    "type": "EXPENSE",
-    "primaryCategory": "Utilities",
-    "amount": 100.00
-  }
+
   ```
 
 #### 2. Update an Existing Transaction
@@ -110,16 +103,7 @@ The `TransactionDTO` is a data transfer object representing the details of a tra
 - **Responses**:
   - `200 OK`: Returns the updated transaction.
   - `400 Bad Request`: Validation errors or ID mismatches.
-- **Sample Request**:
-  ```json
-  {
-    "id": 1,
-    "date": "2022-01-01T00:00:00Z",
-    "type": "EXPENSE",
-    "primaryCategory": "Utilities",
-    "amount": 120.00
-  }
-  ```
+
 
 #### 3. Partial Update on a Transaction
 - **Endpoint**: `PATCH /transactions/{id}`
