@@ -76,6 +76,102 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 </details>
 
 ---
+<h1>Database Model XPNSR</h1>
+<h3>User Table</h3>
+<p>The User entity stores information about the individuals using the expense tracker. It includes details such as login credentials, personal information (first name, last name), contact information (email), and system-related attributes (activation status, language preference, etc.).
+</p>
+<p>
+CREATE TABLE User (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    login VARCHAR(50) UNIQUE NOT NULL,
+    password_hash VARCHAR(60) NOT NULL,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    email VARCHAR(254) UNIQUE,
+    activated BOOLEAN NOT NULL DEFAULT FALSE,
+    lang_key VARCHAR(10),
+    image_url VARCHAR(256),
+    activation_key VARCHAR(20),
+    reset_key VARCHAR(20),
+    reset_date TIMESTAMP,
+    created_by VARCHAR(50),
+    created_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    last_modified_by VARCHAR(50),
+    last_modified_date TIMESTAMP
+);
+</p>
+<h3>Category Table</h3>
+<p>
+The Category entity classifies transactions into different types for better organization and reporting. It supports a hierarchical structure (e.g., a parent_id to allow for subcategories) and includes details like name, icon, and description.
+</p>
+<p>
+CREATE TABLE category (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    icon VARCHAR(255),
+    description VARCHAR(255),
+    parent_id INT,
+    CONSTRAINT fk_category_parent FOREIGN KEY (parent_id) REFERENCES category(id)
+);
+</p>
+<h3>Transaction Table</h3>
+<p>
+The Transaction entity records every financial transaction made by the user. It includes comprehensive details such as the date, type (income or expense), categories, amount, currency, and optional attributes like a description, tags, and geolocation data.
+</p>
+<p>
+CREATE TABLE transaction (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    type VARCHAR(255) NOT NULL,
+    primary_category VARCHAR(255) NOT NULL,
+    secondary_category VARCHAR(255),
+    amount DECIMAL(21, 2) NOT NULL,
+    due DECIMAL(21, 2),
+    title VARCHAR(255),
+    currency VARCHAR(10),
+    city VARCHAR(100),
+    location_x DECIMAL(10, 6),
+    location_y DECIMAL(10, 6),
+    description VARCHAR(255),
+    tags VARCHAR(255),
+    category_id INT,
+    User_id BIGINT NOT NULL,
+    CONSTRAINT fk_transaction_user FOREIGN KEY (User_id) REFERENCES User(id),
+    CONSTRAINT fk_transaction_category FOREIGN KEY (category_id) REFERENCES category(id)
+);
+
+</p>
+
+<h3>Budget Table</h3>
+<p>
+The Budget entity allows users to set financial goals for different categories. It contains information such as the description, title, targeted category, planned amount, and currency.
+</p>
+<p>
+CREATE TABLE Budget (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    description VARCHAR(255),
+    title VARCHAR(255),
+    category_id INT NOT NULL,
+    amount DECIMAL(21, 2) NOT NULL,
+    currency VARCHAR(10),
+    CONSTRAINT fk_budget_category FOREIGN KEY (category_id) REFERENCES category(id)
+);
+</p>
+
+<h3>Recurring bills Table</h3>
+<p>
+The RecurringBills entity tracks regular expenses or incomes over a specified tenure. It includes the amount, tenure, associated categories, and optionally links to a specific budget for tracking purposes.
+</p>
+<p>
+CREATE TABLE recurring_bills (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    amount DECIMAL(21, 2) NOT NULL,
+    tenure INT NOT NULL,
+    primary_category VARCHAR(255) NOT NULL,
+    secondary_category VARCHAR(255)
+    );
+
+</p>
 
 :pencil2: *The table can have the following structure*
 
