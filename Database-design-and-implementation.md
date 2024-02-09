@@ -270,7 +270,7 @@ CREATE TABLE recurring_bills (
 
 ### Entity Relationships Diagram
 
-
+![Diagram](https://drive.google.com/file/d/17eQiy6ovY8cMgqf3_42IFFRNcF9FUnOH/view?usp=sharing)
 
 
 
