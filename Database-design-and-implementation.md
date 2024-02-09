@@ -172,6 +172,19 @@ CREATE TABLE recurring_bills (
     );
 
 </p>
+<h1>Relationships</h1>
+
+<h3>User to Transactions</h3>
+- *One-to-Many*: A single user can have multiple transactions. This relationship is mapped through the User_id in the Transaction entity, indicating which user a transaction belongs to.
+
+<h3>Category Relationships</h3>
+- *Self-referencing One-to-Many*: Categories can have a parent-child relationship, enabling a hierarchical structure. A category may belong to another category as its subcategory, mapped through the parent_id.
+
+<h3>Transaction to Category</h3>
+- *Many-to-One*: Transactions are linked to categories to indicate their classification. Each transaction is associated with a primary (and optionally a secondary) category.
+
+<h3>Budget to Category</h3>
+- *Many-to-One*: Each budget is associated with a specific category, allowing users to set financial goals for various spending or income categories.
 
 :pencil2: *The table can have the following structure*
 
@@ -218,6 +231,7 @@ CREATE TABLE recurring_bills (
 <p>For hierarchical data (like categories), a self-referencing relationship can be efficiently handled using JPA and Hibernate features, enabling queries that can fetch categories along with their subcategories in a structured format.</p>
 <p>By carefully designing these entities and their relationships, the expense tracker application will be able to offer robust functionality for managing personal finances, including tracking transactions, setting budgets, and monitoring recurring payments.
 </p>
+
 
 ---
 
