@@ -232,6 +232,31 @@ CREATE TABLE recurring_bills (
 <p>By carefully designing these entities and their relationships, the expense tracker application will be able to offer robust functionality for managing personal finances, including tracking transactions, setting budgets, and monitoring recurring payments.
 </p>
 
+<h2>1. Presentation Layer</h2>
+The presentation layer is the user interface of the application. It's responsible for displaying information to the user and interpreting user inputs. This layer communicates with the service layer to perform operations and display results. It's designed to be as lightweight as possible, focusing solely on user interaction aspects.
+
+<h2>2. Service Layer (Business Logic Layer)</h2>
+The service layer sits between the presentation layer and the data access layer, acting as the core of the application. It contains the business logic that dictates how data is processed, validated, and handled across different scenarios. This layer is responsible for:
+
+- Executing specific business rules and validations.
+- Coordinating transactions, ensuring that data operations are completed successfully or rolled back in case of failure.
+- Orchestrating calls to the data access layer to retrieve or persist data.
+- Providing a transactional boundary for data operations, ensuring consistency and integrity.
+
+<h2>3. Data Access Layer (Repository Layer)</h2>
+The data access layer is responsible for interacting with the database. It abstracts the underlying database operations, providing a clean API for the upper layers to manipulate data without worrying about the specifics of SQL or database intricacies. In our application, this layer is implemented using JPA (Java Persistence API) repositories, with Hibernate as the ORM (Object-Relational Mapping) tool. Key responsibilities include:
+
+- Performing CRUD (Create, Read, Update, Delete) operations on the database.
+- Mapping application entities to database tables and managing their lifecycle.
+- Executing queries to retrieve data based on specific criteria.
+- Leveraging JPA and Hibernate to simplify data access while ensuring efficient and optimized database interactions.
+
+<h2> Integrating Layers with JPA and Hibernate</h2>
+- *JPA Repositories*: In the data access layer, JPA repositories abstract complex SQL queries and database interactions, allowing for easy data access and manipulation. Hibernate, as the JPA implementation, automates the mapping between Java objects and database tables.
+  
+- *Service Layer Calls*: The service layer uses these repositories to access or modify data. It contains the logic to manage transactions, ensuring data consistency and integrity. This layer acts as a bridge between the presentation and data access layers, enabling clean separation of concerns.
+
+- *Presentation Layer Interaction*: The presentation layer communicates with the service layer to execute business operations, dynamically reflecting changes in the UI based on user interactions and data processing outcomes.
 
 ---
 
