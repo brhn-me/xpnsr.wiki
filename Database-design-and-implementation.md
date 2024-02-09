@@ -186,7 +186,7 @@ CREATE TABLE recurring_bills (
 <h3>Budget to Category</h3>
 - *Many-to-One*: Each budget is associated with a specific category, allowing users to set financial goals for various spending or income categories.
 
-![](https://drive.google.com/file/d/18z46m7QaabziyRyDo8S8JkRclwkZ4XNc/view?usp=drive_link)
+
 
 :pencil2: *The table can have the following structure*
 
