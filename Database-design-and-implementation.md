@@ -213,6 +213,11 @@ CREATE TABLE recurring_bills (
 </bloquote>
 
 </details>
+<h1>Implementing with Hibernate and JPA</h1>
+<p>When implementing these entities with Hibernate and JPA, each entity will be mapped to a table in the database. Relationships between entities will be represented using annotations like @OneToMany, @ManyToOne, and @JoinColumn. These annotations help manage the foreign key constraints and the navigation between related entities seamlessly.</p>
+<p>For hierarchical data (like categories), a self-referencing relationship can be efficiently handled using JPA and Hibernate features, enabling queries that can fetch categories along with their subcategories in a structured format.</p>
+<p>By carefully designing these entities and their relationships, the expense tracker application will be able to offer robust functionality for managing personal finances, including tracking transactions, setting budgets, and monitoring recurring payments.
+</p>
 
 ---
 
