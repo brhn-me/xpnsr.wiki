@@ -81,6 +81,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 <p>The User entity stores information about the individuals using the expense tracker. It includes details such as login credentials, personal information (first name, last name), contact information (email), and system-related attributes (activation status, language preference, etc.).
 </p>
 <p>
+```
 CREATE TABLE User (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     login VARCHAR(50) UNIQUE NOT NULL,
@@ -99,12 +100,14 @@ CREATE TABLE User (
     last_modified_by VARCHAR(50),
     last_modified_date TIMESTAMP
 );
+```
 </p>
 <h3>Category Table</h3>
 <p>
 The Category entity classifies transactions into different types for better organization and reporting. It supports a hierarchical structure (e.g., a parent_id to allow for subcategories) and includes details like name, icon, and description.
 </p>
 <p>
+```
 CREATE TABLE category (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -113,12 +116,14 @@ CREATE TABLE category (
     parent_id INT,
     CONSTRAINT fk_category_parent FOREIGN KEY (parent_id) REFERENCES category(id)
 );
+```
 </p>
 <h3>Transaction Table</h3>
 <p>
 The Transaction entity records every financial transaction made by the user. It includes comprehensive details such as the date, type (income or expense), categories, amount, currency, and optional attributes like a description, tags, and geolocation data.
 </p>
 <p>
+```
 CREATE TABLE transaction (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -139,7 +144,7 @@ CREATE TABLE transaction (
     CONSTRAINT fk_transaction_user FOREIGN KEY (User_id) REFERENCES User(id),
     CONSTRAINT fk_transaction_category FOREIGN KEY (category_id) REFERENCES category(id)
 );
-
+```
 </p>
 
 <h3>Budget Table</h3>
@@ -147,6 +152,7 @@ CREATE TABLE transaction (
 The Budget entity allows users to set financial goals for different categories. It contains information such as the description, title, targeted category, planned amount, and currency.
 </p>
 <p>
+```
 CREATE TABLE Budget (
     id INT AUTO_INCREMENT PRIMARY KEY,
     description VARCHAR(255),
@@ -156,6 +162,7 @@ CREATE TABLE Budget (
     currency VARCHAR(10),
     CONSTRAINT fk_budget_category FOREIGN KEY (category_id) REFERENCES category(id)
 );
+```
 </p>
 
 <h3>Recurring bills Table</h3>
@@ -163,6 +170,7 @@ CREATE TABLE Budget (
 The RecurringBills entity tracks regular expenses or incomes over a specified tenure. It includes the amount, tenure, associated categories, and optionally links to a specific budget for tracking purposes.
 </p>
 <p>
+```
 CREATE TABLE recurring_bills (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     amount DECIMAL(21, 2) NOT NULL,
@@ -170,7 +178,7 @@ CREATE TABLE recurring_bills (
     primary_category VARCHAR(255) NOT NULL,
     secondary_category VARCHAR(255)
     );
-
+```
 </p>
 <h1>Relationships</h1>
 
