@@ -238,10 +238,32 @@ Describe at least one client and one service that could use your Web API. You mu
 </details>
 
 ---
+# API Usage
+
+
+### Client 1: Cost Tracker Mobile App
+
+- **Functionality**: A mobile app for Android and iOS that enables users to track expenses, categorize transactions, and view financial reports.
+
+- **Web API Use**:
+  - Inputs and updates transaction data.
+  - Generates spending reports and graphs.
+  - Sends reminders for recurring bills.
+  - Helps users set and monitor budgets.
+
+### Client 2: Financial Predictive Analysis Tool
+
+- **Functionality**: A tool for financial analysts and users interested in predicting financial trends, using anonymized data for analysis.
+
+- **Web API Use**:
+  - Collects anonymized transaction and budget data.
+  - Performs predictive analysis on financial trends.
+  - Provides personalized financial insights.
+  - Creates reports on future financial scenarios.
 
 ---
 
-# API Usage
+
 
 
 
