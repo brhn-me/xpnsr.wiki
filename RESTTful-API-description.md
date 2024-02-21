@@ -79,6 +79,8 @@ The application is being developed as part of the Programmable Web Project cours
 
 ### Micro Services and API
 
+
+
 #### XPNSR API:
 -   **Authentication:** Manages user login, password resets, and authorization.
 -   **Users:** Handles user data, profiles, preferences, and settings.
