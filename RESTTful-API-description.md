@@ -141,6 +141,7 @@ A really short version of an overview for the RESTful Web API could be:
 ---
 
 ## Transactions Management
+This api can be used by user after authentication. It will contain all earning expense data. Category will be different based on earning or expnese type.
 
 - **Add New Transactions**: Allows users to input new transaction data.
 - **Update Existing Transactions**: Modify details of an existing transaction.
@@ -149,7 +150,15 @@ A really short version of an overview for the RESTful Web API could be:
 - **Retrieve Specific Transaction**: Get detailed info on a single transaction.
 - **Delete Transactions**: Remove transactions from the system.
 
+## Category Management
+In the first version to maintain simplicity, only the admin should be able to update the categories. But in later, user may be able to add or remove or customize existing categories based on his needs.
+
+- **Add New Category**: Allows to add new category.
+- **Update Category**: Allow to modify a category.
+- **Delete Category**: Allow to delete a category.
+
 ## User Management
+Admin can create users and suspend them. User can only update their own information and password
 
 - **Create User Accounts**: Set up new user profiles.
 - **Update User Accounts**: Edit details on existing profiles.
