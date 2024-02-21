@@ -59,7 +59,8 @@ The application is being developed as part of the Programmable Web Project cours
 - **Predictive Analysis**: Utilizing categorized data, XPNSR employs machine learning models to predict future costs and inflation trends. This predictive analysis aids in better financial planning for travelers, offering insights into anticipated expenses and helping users to budget more effectively for future travels.
 
 
-#### Core Functionality:
+### Core Functionality:
+
 - **Geolocation-Based Expense Tracking:** XPNSR is designed to record and manage expenses incurred during travel, with a unique feature of tracking these expenses based on the user's geographical location.
 - **Multi-Currency Support:** The application accommodates transactions in multiple currencies, making it ideal for international travel.
 
