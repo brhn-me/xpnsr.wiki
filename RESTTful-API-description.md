@@ -24,14 +24,39 @@ This chapter must provide a good overview of the Web API that your group is goin
 
 ## XPNSR: Travel Expense Tracker
 
-XPNSR is a web application designed to track and manage travel expenses efficiently. This project emerged from the need for a tailored solution for managing financial aspects of traveling, which was not adequately addressed by existing applications. The application is being developed as part of the Programmable Web Project course.
+Our team is embarking on the development of an innovative web service aimed at simplifying the management and tracking of expenses during travel. Recognizing the challenge travelers face in keeping track of numerous, often minor, expenses, we identified a need for a streamlined, user-friendly platform. This platform will not only aid in budgeting and planning trips but also enhance the overall travel experience.
 
-### Tech Stack:
-- **Frontend:** React, Javascript and Bootstrap 
-- **Backend:** Spring, Java
-- **API:** REST
-- **API Docs:** Swagger
-- **Database:** MySQL 
+The cornerstone of our project is a versatile web API that will serve as the foundation for a variety of client applications, including web and mobile apps. This API will interact with a comprehensive database, incorporating a wide range of features tailored to facilitate the development of client applications that cater to the diverse needs of travelers.
+
+Beyond serving individual users, our platform is designed with the potential to become a powerful tool for anonymous data collection. By aggregating expense and income data across different cities and categorizing them, we can build a valuable dataset. This dataset will offer insights into the cost of living in various locations, enabling us to analyze and compare the expenses associated with different categories in different cities.
+
+As our dataset grows, it will open avenues for advanced analytical and predictive modeling. By applying machine learning techniques, we aim to forecast future trends in inflation and the cost of living, providing valuable predictions about the economic landscape of cities worldwide.
+
+Our vision is to create a tool that not only simplifies travel expense management for individuals but also contributes to a broader understanding of economic patterns, benefiting researchers, policymakers, and the general public alike.
+
+The application is being developed as part of the Programmable Web Project course.
+
+### Key Features
+
+#### For Users: Personal Finance Management
+
+- **Efficient Expense Tracking**: XPNSR enables users to log expenses in real-time with ease. By categorizing each expense, users can maintain a clear and organized view of their budget throughout their travels. This feature ensures that every financial transaction is accounted for, simplifying the process of managing travel finances.
+
+- **Budget Management**: XPNSR provides robust tools for setting and managing budgets across different categories, empowering users to maintain control over their spending habits. This feature allows users to allocate funds efficiently, ensuring that they stay within their financial limits during their travels.
+
+- **Recurrent Billing**: XPNSR includes a feature for tracking recurrent bills, ensuring that users are reminded of regular payments such as accommodations or subscription-based services. This approach to budget management empowers users with detailed insights into their spending patterns, helping them to stay within budget and plan financially for future trips.
+
+#### For Developers: Seamless Application Development
+
+- **Prebuilt Functionalities for Client Software**: XPNSR offers developers a comprehensive set of prebuilt functionalities essential for creating client applications, including mobile and web apps for expense tracking. These functionalities include user authentication, expense logging, category management, and budgeting tools. By leveraging XPNSR's API, developers can efficiently customize and extend these features to create unique and powerful applications without the need to reinvent fundamental components. This accelerates the development process, reduces time to market, and enables developers to concentrate on innovating and enhancing the user experience.
+
+#### Data Collection and Predictive Analysis
+
+- **Anonymized Data Collection for Economic Analysis**: With user consent, XPNSR collects anonymized data on living costs and expenses across different cities. This rich dataset includes city-based earnings and expenses, as well as detailed categorical financial data, providing a foundation for comprehensive economic studies and forecasting.
+
+- **Category-Specific Insights**: XPNSR classifies expenses and earnings into predefined categories, facilitating detailed financial analysis and reporting. This feature allows users to gain valuable insights into their spending habits and financial trends.
+
+- **Predictive Analysis**: Utilizing categorized data, XPNSR employs machine learning models to predict future costs and inflation trends. This predictive analysis aids in better financial planning for travelers, offering insights into anticipated expenses and helping users to budget more effectively for future travels.
 
 
 #### Core Functionality:
