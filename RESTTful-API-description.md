@@ -139,29 +139,33 @@ A really short version of an overview for the RESTful Web API could be:
 </details>
 
 ---
-This API serves as the basic layer for our project. In future we will enhance it through budgeting and reporting APIs. It will serve both mobile app and web frontend. In future, users will be allowed to grant anonymous access to their data. With explicit user permission, this data will become exportable through the export API, facilitating in-depth data analysis such as assessing living costs or tracking inflation in specific regions.
 
+## Transactions Management
 
-### TransactionDTO Object
+- **Add New Transactions**: Allows users to input new transaction data.
+- **Update Existing Transactions**: Modify details of an existing transaction.
+- **Partial Updates**: Update specific parts of a transaction.
+- **View All Transactions**: Access a list of all transactions.
+- **Retrieve Specific Transaction**: Get detailed info on a single transaction.
+- **Delete Transactions**: Remove transactions from the system.
 
-The `TransactionDTO` is a data transfer object representing the details of a transaction. It encapsulates various properties of a transaction, including identifiers, dates, categories, and financial amounts.
+## User Management
 
-#### Properties
+- **Create User Accounts**: Set up new user profiles.
+- **Update User Accounts**: Edit details on existing profiles.
+- **List All Users**: View all profiles in the system.
+- **Retrieve Specific User**: Access details of a specific user.
+- **Delete User Accounts**: Erase user profiles from the database.
 
-| Field                | Type         | Description                               | Required |
-|----------------------|--------------|-------------------------------------------|----------|
-| `id`                 | Long         | Unique identifier for the transaction     | No       |
-| `date`               | Instant      | Date and time of the transaction          | Yes      |
-| `type`               | Enum         | Type of the transaction (e.g., INCOME, EXPENSE) | Yes |
-| `primaryCategory`    | String       | Primary category of the transaction       | Yes      |
-| `secondaryCategory`  | String       | Secondary category of the transaction     | No       |
-| `amount`             | BigDecimal   | Amount involved in the transaction       | Yes      |
-| `due`                | BigDecimal   | Due amount (if applicable)               | No       |
-| `title`              | String       | Title or brief description of the transaction | No   |
-| `description`        | String       | Detailed description of the transaction  | No       |
-| `tags`               | String       | Tags associated with the transaction      | No       |
+## Reports
 
+- **Categorical Reports**: Generate reports showing categorized expenses and earnings over selected time frames, such as months or years.
+- **Time Series Data**: Provide data showing the progression of earnings or expenses over time.
+- **Pie Chart Data**: Offer pie chart visualizations for expenses categorized over different time ranges.
 
+## Recurrent Billing
+
+- **Track Recurrent Billings**: Identify which recurring bills have been paid and which are pending.
 
 
 ---
