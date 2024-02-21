@@ -79,7 +79,7 @@ The application is being developed as part of the Programmable Web Project cours
 
 ### Micro Services and API
 
-
+![Microservice](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.microservices.png)
 
 #### XPNSR API:
 -   **Authentication:** Manages user login, password resets, and authorization.
