@@ -318,8 +318,8 @@ Goodbudget adopts an envelope-based budgeting system, allowing users to allocate
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Documentation Writing|K H M BURHAN UDDIN| 3 Days| 
+|Diagram Generation|Mubassher Ali| 1 Day| 
+|Entity Design|K H M Burhan Uddin|1 Day| 
+|Relationship Mapping|Mubassher Ali|1 Day| 
+|Writing Review and Update|Mubassher Ali|1 Day| 
