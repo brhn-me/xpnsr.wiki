@@ -299,7 +299,6 @@ Mint offers a comprehensive approach to financial management, empowering users t
 
 3. **PocketGuard**
 PocketGuard simplifies the process of tracking expenses by automatically categorizing transactions and offering insights into spending behaviors. Users can establish budget objectives, track bills, and monitor cash flow in real-time, making financial management effortless.
-
 [Link](https://apps.apple.com/us/app/pocketguard-budget-planner/id654437759)
 
 4. **Spendee**
@@ -308,7 +307,7 @@ Spendee presents a user-friendly interface for expense tracking, providing custo
 
 5. **Goodbudget**
 Goodbudget adopts an envelope-based budgeting system, allowing users to allocate funds to various categories and monitor expenses accordingly. It supports shared accounts for collaborative financial management among families or partners, fostering effective budget control.
-[Google Play Store](https://play.google.com/store/apps/details?id=com.dayspringlabs.wallet)
+[Link](https://play.google.com/store/apps/details?id=com.dayspringlabs.wallet)
 
 
 
