@@ -77,18 +77,28 @@ The application is being developed as part of the Programmable Web Project cours
 - **Category and Budget-Based Reports:** Users will have the option to generate reports based on specific categories or against set budgets, providing valuable insights into their spending habits.
 
 
-## 1. What is an API
-An Application Programming Interface (API) acts as a link between various software systems, facilitating data sharing and communication between them. Our API will be essential in enabling the application and outside services to exchange travel expense-related data in the context of XPNSR.
+### Micro Services and API
 
+#### XPNSR API:
+-   **Authentication:** Manages user login, password resets, and authorization.
+-   **Users:** Handles user data, profiles, preferences, and settings.
+-   **Transactions:** Tracks and stores financial transactions (income & expenses).
+-   **Categories:** Allows users to categorize their transactions.
+-   **Reports:** Generates financial reports like spending summaries and budgets.
+-   **Recurring Bills:** Assists users in managing recurring bills and expenses.
+- 
+#### Data Collection and Predictive Tools:
+-   **Dataset Generator:** Generates anonymized datasets for data analysis.
+-   **Inflation Prediction:** Predicts future inflation rates.
+-   **City Living Costs:** Provides information about cost of living in various cities.
+-   **City Earnings:** Provides information about average earnings in different cities.
 
-## 2. Project API
+### Clients
 
-The XPNSR API is for tracking and managing travel expenses. The API will provide functionalities to retrieve, update, and manipulate travel expense data, ensuring a user-friendly and dynamic experience for both developers and end-users.
-
-## 3. API Integration within a Larger Architecture
-The XPNSR project is not a monolith application; rather, a microservice architecture. Our API is designed to integrate into data analysis tool in the future, contributing to a cohesive ecosystem of services. As we envision it, the microservices architecture will consist of interconnected components, each responsible for a specific aspect of the XPNSR application.
-
-For this, we can ask permission from the user to access his expense data anonymously. We can integrate it will data analysis or AI tools in future to analyse expenses in his geographical region. We can get that data and we can apply different machine learning models to predict Inflation and also we can guide the customers on how to cope with it. Also, the data we will acquire from customers will be used to guide them throughout the year about how they can survive different financial problems and will provide diverse solutions according to the preferences of the customers.
+-   **Web App:** User interface for accessing all XPNSR features.
+-   **Desktop Apps:** Provide desktop access to the functionalities of the api.
+-   **Android App:** Mobile app for accessing XPNSR features on Android devices.
+-   **iOS App:** Mobile app for accessing XPNSR features on iOS devices.
 
 ---
 
