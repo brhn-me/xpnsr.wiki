@@ -287,6 +287,27 @@ The purpose of this task is to get more familiar with what an API is. This will 
 </details>
 
 ---
+### Related Works
+
+1. **Wallet**
+   - Wallet serves as a versatile tool for managing finances, enabling users to monitor expenses, set budgets, and stay updated on their financial status. With features like automatic bank synchronization and customizable spending categories, it provides a seamless experience for expense tracking.
+   - [Google Play Store](https://play.google.com/store/apps/details?id=com.droid4you.application.wallet)
+
+2. **Mint**
+   - Mint offers a comprehensive approach to financial management, empowering users to oversee expenses, track investments, and monitor credit scores. Providing functionalities such as bill reminders, budgeting assistance, and personalized spending insights, it caters to diverse financial needs.
+   - [App Store](https://apps.apple.com/us/app/mint-personal-finance-money/id300238550)
+
+3. **PocketGuard**
+   - PocketGuard simplifies the process of tracking expenses by automatically categorizing transactions and offering insights into spending behaviors. Users can establish budget objectives, track bills, and monitor cash flow in real-time, making financial management effortless.
+   - [App Store](https://apps.apple.com/us/app/pocketguard-budget-planner/id654437759)
+
+4. **Spendee**
+   - Spendee presents a user-friendly interface for expense tracking, providing customizable budgeting features and insightful analytics. With capabilities like bank account synchronization, shared wallet creation, and goal setting, it facilitates efficient financial planning.
+   - [Google Play Store](https://play.google.com/store/apps/details?id=com.cleevio.spendee)
+
+5. **Goodbudget**
+   - Goodbudget adopts an envelope-based budgeting system, allowing users to allocate funds to various categories and monitor expenses accordingly. It supports shared accounts for collaborative financial management among families or partners, fostering effective budget control.
+   - [Google Play Store](https://play.google.com/store/apps/details?id=com.dayspringlabs.wallet)
 
 
 
