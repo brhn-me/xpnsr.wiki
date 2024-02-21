@@ -204,7 +204,24 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+
+- **Transactions**: Financial activities with details like amount, date, type, and category. Each transaction is linked to a user and categorized.
+
+- **Users**: Individuals using the application, associated with transactions, recurring billings, and budgets.
+
+- **Recurring Billing**: Scheduled payments tracked within the system, related to users and marked as paid or pending.
+
+- **Categories**: Organizational units for transactions, essential for generating reports and analyzing spending or income patterns.
+
+- **Reports**: Insights derived from transactions, showing trends, category breakdowns, and financial health over time.
+
+- **Budgets**: Financial plans set by users, related to categories and transactions to monitor spending limits and financial goals.
+
+Relations:
+- Transactions are owned by Users and categorized by Categories.
+- Recurring Billing is a subset of Transactions, emphasizing periodic payments.
+- Reports are generated from Transactions, categorized for detailed analysis.
+- Budgets are tied to Users and Categories, guiding spending based on Transactions.
 
 ---
 
