@@ -217,7 +217,7 @@ This section is important because it outlines the concepts that you will later i
 
 - **Budgets**: Financial plans set by users, related to categories and transactions to monitor spending limits and financial goals.
 
-Relations:
+#### Relations:
 - Transactions are owned by Users and categorized by Categories.
 - Recurring Billing is a subset of Transactions, emphasizing periodic payments.
 - Reports are generated from Transactions, categorized for detailed analysis.
