@@ -114,17 +114,17 @@ The RecurringBills entity tracks regular expenses or incomes over a specified te
 </p>
 <h1>Relationships</h1>
 
-<h3>User to Transactions</h3>
-- *One-to-Many*: A single user can have multiple transactions. This relationship is mapped through the User_id in the Transaction entity, indicating which user a transaction belongs to.
+- **User to Transactions (One-to-Many):**
+A single user can have multiple transactions. This relationship is mapped through the User_id in the Transaction entity, indicating which user a transaction belongs to.
 
-<h3>Category Relationships</h3>
-- *Self-referencing One-to-Many*: Categories can have a parent-child relationship, enabling a hierarchical structure. A category may belong to another category as its subcategory, mapped through the parent_id.
+- **Category Relationships (Self-referencing One-to-Many):**
+Categories can have a parent-child relationship, enabling a hierarchical structure. A category may belong to another category as its subcategory, mapped through the parent_id.
 
-<h3>Transaction to Category</h3>
-- *Many-to-One*: Transactions are linked to categories to indicate their classification. Each transaction is associated with a primary (and optionally a secondary) category.
+- **Transaction to Category (Many-to-One):**
+Transactions are linked to categories to indicate their classification. Each transaction is associated with a primary (and optionally a secondary) category.
 
-<h3>Budget to Category</h3>
-- *Many-to-One*: Each budget is associated with a specific category, allowing users to set financial goals for various spending or income categories.
+- **Budget to Category (Many-to-One):**
+Each budget is associated with a specific category, allowing users to set financial goals for various spending or income categories.
 
 
 
