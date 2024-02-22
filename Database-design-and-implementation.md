@@ -80,70 +80,21 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 <h3>User Table</h3>
 <p>The User entity stores information about the individuals using the expense tracker. It includes details such as login credentials, personal information (first name, last name), contact information (email), and system-related attributes (activation status, language preference, etc.).
 </p>
-```
-CREATE TABLE User (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    login VARCHAR(50) UNIQUE NOT NULL,
-    password_hash VARCHAR(60) NOT NULL,
-    first_name VARCHAR(50),
-    last_name VARCHAR(50),
-    email VARCHAR(254) UNIQUE,
-    activated BOOLEAN NOT NULL DEFAULT FALSE,
-    lang_key VARCHAR(10),
-    image_url VARCHAR(256),
-    activation_key VARCHAR(20),
-    reset_key VARCHAR(20),
-    reset_date TIMESTAMP,
-    created_by VARCHAR(50),
-    created_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    last_modified_by VARCHAR(50),
-    last_modified_date TIMESTAMP
-);
-```
+
 
 <h3>Category Table</h3>
 <p>
 The Category entity classifies transactions into different types for better organization and reporting. It supports a hierarchical structure (e.g., a parent_id to allow for subcategories) and includes details like name, icon, and description.
 </p>
 <p>
-```
-CREATE TABLE category (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    icon VARCHAR(255),
-    description VARCHAR(255),
-    parent_id INT,
-    CONSTRAINT fk_category_parent FOREIGN KEY (parent_id) REFERENCES category(id)
-);
-```
+
 </p>
 <h3>Transaction Table</h3>
 <p>
 The Transaction entity records every financial transaction made by the user. It includes comprehensive details such as the date, type (income or expense), categories, amount, currency, and optional attributes like a description, tags, and geolocation data.
 </p>
 <p>
-```
-CREATE TABLE transaction (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    type VARCHAR(255) NOT NULL,
-    primary_category VARCHAR(255) NOT NULL,
-    secondary_category VARCHAR(255),
-    amount DECIMAL(21, 2) NOT NULL,
-    due DECIMAL(21, 2),
-    title VARCHAR(255),
-    currency VARCHAR(10),
-    city VARCHAR(100),
-    location_x DECIMAL(10, 6),
-    location_y DECIMAL(10, 6),
-    description VARCHAR(255),
-    tags VARCHAR(255),
-    category_id INT,
-    User_id BIGINT NOT NULL,
-    CONSTRAINT fk_transaction_user FOREIGN KEY (User_id) REFERENCES User(id),
-    CONSTRAINT fk_transaction_category FOREIGN KEY (category_id) REFERENCES category(id)
-);
-```
+
 </p>
 
 <h3>Budget Table</h3>
@@ -151,17 +102,7 @@ CREATE TABLE transaction (
 The Budget entity allows users to set financial goals for different categories. It contains information such as the description, title, targeted category, planned amount, and currency.
 </p>
 <p>
-```
-CREATE TABLE Budget (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    description VARCHAR(255),
-    title VARCHAR(255),
-    category_id INT NOT NULL,
-    amount DECIMAL(21, 2) NOT NULL,
-    currency VARCHAR(10),
-    CONSTRAINT fk_budget_category FOREIGN KEY (category_id) REFERENCES category(id)
-);
-```
+
 </p>
 
 <h3>Recurring bills Table</h3>
@@ -169,15 +110,7 @@ CREATE TABLE Budget (
 The RecurringBills entity tracks regular expenses or incomes over a specified tenure. It includes the amount, tenure, associated categories, and optionally links to a specific budget for tracking purposes.
 </p>
 <p>
-```
-CREATE TABLE recurring_bills (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    amount DECIMAL(21, 2) NOT NULL,
-    tenure INT NOT NULL,
-    primary_category VARCHAR(255) NOT NULL,
-    secondary_category VARCHAR(255)
-    );
-```
+
 </p>
 <h1>Relationships</h1>
 
@@ -199,78 +132,81 @@ CREATE TABLE recurring_bills (
 
 ### Entity Attributes and Characteristics
 
-#### User
-| **Name**          | **Type**       | **Restrictions**                 | **Description**                   | **Characteristics**             | **Links**               |
-|-------------------|----------------|----------------------------------|-----------------------------------|---------------------------------|-------------------------|
-| id                | BIGINT         | AUTO_INCREMENT, PRIMARY KEY      | Unique identifier for the user    | Unique, Auto-increment          | Primary Key             |
-| login             | VARCHAR(50)    | UNIQUE NOT NULL                   | User's login name                 | Unique, Not null                |                         |
-| password_hash     | VARCHAR(60)    | NOT NULL                          | Hash of the user's password       | Not null                        |                         |
-| first_name        | VARCHAR(50)    |                                  | User's first name                 |                                 |                         |
-| last_name         | VARCHAR(50)    |                                  | User's last name                  |                                 |                         |
-| email             | VARCHAR(254)   | UNIQUE                            | User's email address              | Unique                          |                         |
-| activated         | BOOLEAN        | NOT NULL DEFAULT FALSE            | Whether the user is activated     | Not null, Default false         |                         |
-| lang_key          | VARCHAR(10)    |                                  | Language key for localization     |                                 |                         |
-| image_url         | VARCHAR(256)   |                                  | URL to the user's image           |                                 |                         |
-| activation_key    | VARCHAR(20)    |                                  | Key for activating the user       |                                 |                         |
-| reset_key         | VARCHAR(20)    |                                  | Key for password reset            |                                 |                         |
-| reset_date        | TIMESTAMP      |                                  | Date for password reset           |                                 |                         |
-| created_by        | VARCHAR(50)    |                                  | Identifier for creator of the user|                                 |                         |
-| created_date      | TIMESTAMP      | NOT NULL DEFAULT CURRENT_TIMESTAMP| Creation date of the user         | Not null, Default current_timestamp |                     |
-| last_modified_by  | VARCHAR(50)    |                                  | Identifier for last modifier      |                                 |                         |
-| last_modified_date| TIMESTAMP      |                                  | Last modified date                |                                 |                         |
-
-#### Category
-| **Name**          | **Type**       | **Restrictions**                 | **Description**                   | **Characteristics**             | **Links**               |
-|-------------------|----------------|----------------------------------|-----------------------------------|---------------------------------|-------------------------|
-| id                | INT            | AUTO_INCREMENT, PRIMARY KEY      | Unique identifier for the category| Unique, Auto-increment          | Primary Key             |
-| name              | VARCHAR(255)   | NOT NULL                          | Name of the category              | Not null                        |                         |
-| icon              | VARCHAR(255)   |                                  | Icon representing the category    |                                 |                         |
-| description       | VARCHAR(255)   |                                  | Description of the category       |                                 |                         |
-| parent_id         | INT            |                                  | ID of the parent category         |                                 | fk_category_parent (Foreign Key) |
 
 
-#### Transaction
-| **Name**             | **Type**         | **Restrictions**                    | **Description**                         | **Characteristics**       | **Links**                               |
-|----------------------|------------------|-------------------------------------|-----------------------------------------|---------------------------|-----------------------------------------|
-| id                   | BIGINT           | AUTO_INCREMENT, PRIMARY KEY         | Unique identifier for the transaction   | Unique, Auto-increment    | Primary Key                             |
-| date                 | TIMESTAMP        | NOT NULL DEFAULT CURRENT_TIMESTAMP  | Date and time of the transaction        | Not null, Default current_timestamp |                                       |
-| type                 | VARCHAR(255)     | NOT NULL                             | Type of the transaction (income/expense)| Not null                  |                                         |
-| primary_category     | VARCHAR(255)     | NOT NULL                             | Primary category of the transaction     | Not null                  |                                         |
-| secondary_category   | VARCHAR(255)     |                                     | Secondary category of the transaction   |                           |                                         |
-| amount               | DECIMAL(21, 2)   | NOT NULL                             | Amount of the transaction               | Not null                  |                                         |
-| due                  | DECIMAL(21, 2)   |                                     | Due amount for the transaction          |                           |                                         |
-| title                | VARCHAR(255)     |                                     | Title of the transaction                |                           |                                         |
-| currency             | VARCHAR(10)      |                                     | Currency of the transaction             |                           |                                         |
-| city                 | VARCHAR(100)     |                                     | City where the transaction occurred     |                           |                                         |
-| location_x           | DECIMAL(10, 6)   |                                     | X coordinate of the transaction location|                           |                                         |
-| location_y           | DECIMAL(10, 6)   |                                     | Y coordinate of the transaction location|                           |                                         |
-| description          | VARCHAR(255)     |                                     | Description of the transaction          |                           |                                         |
-| tags                 | VARCHAR(255)     |                                     | Tags associated with the transaction    |                           |                                         |
-| category_id          | INT              | NOT NULL                             | Category ID linked to the transaction   | Not null                  | fk_transaction_category (Foreign Key)   |
-| User_id              | BIGINT           | NOT NULL                             | User ID linked to the transaction       | Not null                  | fk_transaction_user (Foreign Key)       |
+### User
 
-#### Budget
-| **Name**             | **Type**         | **Restrictions**                    | **Description**                         | **Characteristics**       | **Links**                               |
-|----------------------|------------------|-------------------------------------|-----------------------------------------|---------------------------|-----------------------------------------|
-| id                   | INT              | AUTO_INCREMENT, PRIMARY KEY         | Unique identifier for the budget        | Unique, Auto-increment    | Primary Key                             |
-| description          | VARCHAR(255)     |                                     | Description of the budget               |                           |                                         |
-| title                | VARCHAR(255)     |                                     | Title of the budget                     |                           |                                         |
-| category_id          | INT              | NOT NULL                             | Linked category ID                      | Not null                  | fk_budget_category (Foreign Key)        |
-| amount               | DECIMAL(21, 2)   | NOT NULL                             | Amount allocated in the budget          | Not null                  |                                         |
-| currency             | VARCHAR(10)      |                                     | Currency of the budget                  |                           |                                         |
+| **Name**             | **Type**      | **Restrictions**                | **Description**                  | **Characteristics**          | **Constraints**         |
+|----------------------|---------------|---------------------------------|----------------------------------|------------------------------|-------------------|
+| id                   | BIGINT        | AUTO_INCREMENT, PRIMARY KEY     | Unique identifier for the user   | Unique, Auto-increment       | Primary Key       |
+| login                | VARCHAR(50)   | NOT NULL, UNIQUE                | User's login name                | Unique, Not null             |                   |
+| password_hash        | VARCHAR(60)   | NOT NULL                        | Hash of the user's password      | Not null                     |                   |
+| first_name           | VARCHAR(50)   |                                 | User's first name                |                              |                   |
+| last_name            | VARCHAR(50)   |                                 | User's last name                 |                              |                   |
+| email                | VARCHAR(255)  | UNIQUE                          | User's email address             | Unique                       |                   |
+| activated            | BIT(1)        | NOT NULL                        | Whether the user is activated    | Not null                     |                   |
+| created_date         | DATETIME(6)   | NOT NULL                        | Creation date of the user        | Not null                     |                   |
+| last_modified_date   | DATETIME(6)   |                                 | Last modified date               |                              |                   |
+| created_by           | VARCHAR(50)   |                                 | Identifier for creator of the user |                            |                   |
+| last_modified_by     | VARCHAR(50)   |                                 | Identifier for last modifier     |                              |                   |
 
-#### Recurring Bills
-| **Name**             | **Type**         | **Restrictions**                    | **Description**                         | **Characteristics**       | **Links**                               |
-|----------------------|------------------|-------------------------------------|-----------------------------------------|---------------------------|-----------------------------------------|
-| id                   | BIGINT           | AUTO_INCREMENT, PRIMARY KEY         | Unique identifier for the recurring bill| Unique, Auto-increment    | Primary Key                             |
-| amount               | DECIMAL(21, 2)   | NOT NULL                             | Amount of the recurring bill            | Not null                  |                                         |
-| tenure               | INT              | NOT NULL                             | Tenure of the recurring bill (in months)| Not null                  |                                         |
-| primary_category     | VARCHAR(255)     | NOT NULL                             | Primary category of the bill            | Not null                  |                                         |
-| secondary_category   | VARCHAR(255)     |                                     | Secondary category of the bill          |                           |                                         |
+### Category
+
+| **Name**             | **Type**      | **Restrictions**                | **Description**                  | **Characteristics**          | **Constraints**         |
+|----------------------|---------------|---------------------------------|----------------------------------|------------------------------|-------------------|
+| id                   | VARCHAR(255)  | PRIMARY KEY                     | Unique identifier for the category | Unique                    | Primary Key       |
+| name                 | VARCHAR(100)  | NOT NULL                        | Name of the category             | Not null                    |                   |
+| icon                 | VARCHAR(50)   |                                 | Icon representing the category   |                              |                   |
+| description          | VARCHAR(255)  |                                 | Description of the category      |                              |                   |
+| parent_id            | VARCHAR(255)  |                                 | ID of the parent category        |                              | Foreign Key       |
+
+### Transaction
+
+| **Name**             | **Type**      | **Restrictions**                | **Description**                  | **Characteristics**          | **Constraints**         |
+|----------------------|---------------|---------------------------------|----------------------------------|------------------------------|-------------------|
+| id                   | BIGINT        | AUTO_INCREMENT, PRIMARY KEY     | Unique identifier for the transaction | Unique, Auto-increment  | Primary Key       |
+| date                 | DATETIME(6)   | NOT NULL                        | Date and time of the transaction | Not null                     |                   |
+| type                 | ENUM          | NOT NULL                        | Type of the transaction ('EARNING', 'EXPENSE') | Not null            |                   |
+| primary_category_id  | VARCHAR(255)  | NOT NULL                        | Primary category ID              | Not null                    | Foreign Key       |
+| secondary_category_id| VARCHAR(255)  | NOT NULL                        | Secondary category ID            | Not null                    | Foreign Key       |
+| amount               | DECIMAL(21,2) | NOT NULL                        | Amount of the transaction        | Not null                     |                   |
+| due                  | DECIMAL(21,2) |                                 | Due amount for the transaction   |                              |                   |
+| currency             | VARCHAR(10)   |                                 | Currency of the transaction      |                              |                   |
+| city                 | VARCHAR(100)  |                                 | City where the transaction occurred |                           |                   |
+| country              | VARCHAR(100)  |                                 | Country where the transaction occurred |                         |                   |
+| title                | VARCHAR(100)  |                                 | Title of the transaction         |                              |                   |
+| description          | VARCHAR(255)  |                                 | Description of the transaction   |                              |                   |
+| tags                 | VARCHAR(255)  |                                 | Tags associated with the transaction |                          |                   |
+
+### Bill
+
+
+| **Name**             | **Type**      | **Restrictions**                | **Description**                  | **Characteristics**          | **Constraints**         |
+|----------------------|---------------|---------------------------------|----------------------------------|------------------------------|-------------------|
+| id                   | BIGINT        | AUTO_INCREMENT, PRIMARY KEY     | Unique identifier for the budget | Unique, Auto-increment       | Primary Key       |
+| amount               | DECIMAL(21,2) | NOT NULL                        | Amount allocated in the budget   | Not null                     |                   |
+| currency             | VARCHAR(10)   |                                 | Currency of the budget           |                              |                   |
+| title                | VARCHAR(100)  |                                 | Title of the budget              |                              |                   |
+| category_id          | VARCHAR(255)  | NOT NULL                        | Linked category ID               | Not null                     | Foreign Key       |
+| description          | VARCHAR(255)  |                                 | Description of the budget        |                              |                   |
+
+### Budget
+
+| **Name**             | **Type**      | **Restrictions**                | **Description**                  | **Characteristics**          | **Constraints**         |
+|----------------------|---------------|---------------------------------|----------------------------------|------------------------------|-------------------|
+| id                   | BIGINT        | AUTO_INCREMENT, PRIMARY KEY     | Unique identifier for the budget | Unique, Auto-increment       | Primary Key       |
+| amount               | DECIMAL(21,2) | NOT NULL                        | Amount allocated in the budget   | Not null                     |                   |
+| currency             | VARCHAR(10)   |                                 | Currency of the budget           |                              |                   |
+| title                | VARCHAR(100)  |                                 | Title of the budget              |                              |                   |
+| category_id          | VARCHAR(255)  | NOT NULL                        | Linked category ID               | Not null                     | Foreign Key       |
+| description          | VARCHAR(255)  |                                 | Description of the budget        |                              |                   |
+
+
+
 
 ### Entity Relationships Diagram
 
-![image](https://drive.google.com/file/d/17eQiy6ovY8cMgqf3_42IFFRNcF9FUnOH/view?usp=sharing)
+![image](![Database Diagram](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.diagram.png))
 
 https://drive.google.com/file/d/17eQiy6ovY8cMgqf3_42IFFRNcF9FUnOH/view?usp=sharing
 
