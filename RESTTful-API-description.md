@@ -224,7 +224,7 @@ This section is important because it outlines the concepts that you will later i
 - Budgets are tied to Users and Categories, guiding spending based on Transactions.
 
 #### Diagram:
-![DB Relations](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWA.diagram.png)
+![DB Relations](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.diagram.png)
 
 ---
 
