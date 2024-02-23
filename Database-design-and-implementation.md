@@ -76,43 +76,24 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 </details>
 
 ---
-<h1>Database Design</h1>
-<h3>User Table</h3>
-<p>The User entity stores information about the individuals using the expense tracker. It includes details such as login credentials, personal information (first name, last name), contact information (email), and system-related attributes (activation status, language preference, etc.).
-</p>
+## Database Design
 
+### User Table
+The User entity stores information about the individuals using the expense tracker. It includes details such as login credentials, personal information (first name, last name), contact information (email), and system-related attributes (activation status, language preference, etc.). [Schema](https://github.com/brhn-me/xpnsr/blob/main/schema.sql)
 
-<h3>Category Table</h3>
-<p>
-The Category entity classifies transactions into different types for better organization and reporting. It supports a hierarchical structure (e.g., a parent_id to allow for subcategories) and includes details like name, icon, and description.
-</p>
-<p>
+### Category Table
+The Category entity classifies transactions into different types for better organization and reporting. It supports a hierarchical structure (e.g., a parent_id to allow for subcategories) and includes details like name, icon, and description. [Schema](https://github.com/brhn-me/xpnsr/blob/main/schema.sql)
 
-</p>
-<h3>Transaction Table</h3>
-<p>
-The Transaction entity records every financial transaction made by the user. It includes comprehensive details such as the date, type (income or expense), categories, amount, currency, and optional attributes like a description, tags, and geolocation data.
-</p>
-<p>
+### Transaction Table
+The Transaction entity records every financial transaction made by the user. It includes comprehensive details such as the date, type (income or expense), categories, amount, currency, and optional attributes like a description, tags, and geolocation data. [Schema](https://github.com/brhn-me/xpnsr/blob/main/schema.sql)
 
-</p>
+### Budget Table
+The Budget entity allows users to set financial goals for different categories. It contains information such as the description, title, targeted category, planned amount, and currency. [Schema](https://github.com/brhn-me/xpnsr/blob/main/schema.sql)
 
-<h3>Budget Table</h3>
-<p>
-The Budget entity allows users to set financial goals for different categories. It contains information such as the description, title, targeted category, planned amount, and currency.
-</p>
-<p>
+### Bills Table
+The RecurringBills entity tracks regular expenses or incomes over a specified tenure. It includes the amount, tenure, associated categories, and optionally links to a specific budget for tracking purposes. [Schema](https://github.com/brhn-me/xpnsr/blob/main/schema.sql)
 
-</p>
-
-<h3>Bills Table</h3>
-<p>
-The RecurringBills entity tracks regular expenses or incomes over a specified tenure. It includes the amount, tenure, associated categories, and optionally links to a specific budget for tracking purposes.
-</p>
-<p>
-
-</p>
-### Relationships
+#### Relationships
 
 - **User to Bill (One-to-Many):** A single user can have multiple bills, linked via `user_id`.
 - **User to Transactions (One-to-Many):** A single user can have multiple transactions, linked via `user_id`.
@@ -202,9 +183,8 @@ The RecurringBills entity tracks regular expenses or incomes over a specified te
 
 ### Entity Relationships Diagram
 
-![image](![Database Diagram](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.diagram.png))
-
-https://drive.google.com/file/d/17eQiy6ovY8cMgqf3_42IFFRNcF9FUnOH/view?usp=sharing
+![Database Diagram](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.diagram.png)
+[Schema](https://github.com/brhn-me/xpnsr/blob/main/schema.sql)
 
 
 
