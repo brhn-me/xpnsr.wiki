@@ -105,26 +105,22 @@ The Budget entity allows users to set financial goals for different categories. 
 
 </p>
 
-<h3>Recurring bills Table</h3>
+<h3>Bills Table</h3>
 <p>
 The RecurringBills entity tracks regular expenses or incomes over a specified tenure. It includes the amount, tenure, associated categories, and optionally links to a specific budget for tracking purposes.
 </p>
 <p>
 
 </p>
-<h1>Relationships</h1>
+### Relationships
 
-- **User to Transactions (One-to-Many):**
-A single user can have multiple transactions. This relationship is mapped through the User_id in the Transaction entity, indicating which user a transaction belongs to.
-
-- **Category Relationships (Self-referencing One-to-Many):**
-Categories can have a parent-child relationship, enabling a hierarchical structure. A category may belong to another category as its subcategory, mapped through the parent_id.
-
-- **Transaction to Category (Many-to-One):**
-Transactions are linked to categories to indicate their classification. Each transaction is associated with a primary (and optionally a secondary) category.
-
-- **Budget to Category (Many-to-One):**
-Each budget is associated with a specific category, allowing users to set financial goals for various spending or income categories.
+- **User to Bill (One-to-Many):** A single user can have multiple bills, linked via `user_id`.
+- **User to Transactions (One-to-Many):** A single user can have multiple transactions, linked via `user_id`.
+- **User to Budget (One-to-Many):** A single user can have multiple budgets, linked via `user_id`.
+- **Category to Category (Self-referencing One-to-Many):** Categories can have subcategories, linked via `parent_id`.
+- **Bill to Category (Many-to-One):** Bills are categorized, linked via `category_id`.
+- **Transaction to Category (Many-to-One):** Transactions are categorized, with each linked to a primary and optionally a secondary category via `primary_category_id` and `secondary_category_id`.
+- **Budget to Category (Many-to-One):** Budgets are associated with specific categories, linked via `category_id`.
 
 
 
