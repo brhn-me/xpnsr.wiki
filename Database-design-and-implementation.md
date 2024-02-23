@@ -260,8 +260,7 @@ The data access layer is responsible for interacting with the database. It abstr
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Schema Design|K H M Burhan Uddin| 1 Day| 
+|Schema Diagram|Mubasshar Ali| 1 Day| 
+|Wiki Documentation| Mubasshar Ali| 1 Day| 
+|Wiki Update|K H M Burhan Uddin| 1 Day| 
