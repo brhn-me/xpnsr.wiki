@@ -76,7 +76,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 </details>
 
 ---
-<h1>Database Model XPNSR</h1>
+<h1>Database Design</h1>
 <h3>User Table</h3>
 <p>The User entity stores information about the individuals using the expense tracker. It includes details such as login credentials, personal information (first name, last name), contact information (email), and system-related attributes (activation status, language preference, etc.).
 </p>
