@@ -325,7 +325,7 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 #### Get All Users
 
-- **GET** `/users`
+- **GET** `/api/users`
 - **Description**: Retrieves a paginated list of users. Supports sorting and paging.
 - **Query Parameters**: Similar to "Get All Bills".
 - **Responses**:
@@ -335,7 +335,7 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 #### Get User by ID
 
-- **GET** `/users/{id}`
+- **GET** `/api/users/{id}`
 - **Description**: Retrieves a specific user by their ID.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the user.
@@ -347,7 +347,7 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 #### Create User
 
-- **POST** `/users`
+- **POST** `/api/users`
 - **Description**: Registers a new user in the system.
 - **Request Body** (application/json):
   - **Schema**: `UserDTO`
@@ -370,7 +370,7 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 #### Update User
 
-- **PUT** `/users/{id}`
+- **PUT** `/api/users/{id}`
 - **Description**: Updates an existing user in the system.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the user to be updated.
@@ -394,7 +394,7 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 #### Delete User
 
-- **DELETE** `/users/{id}`
+- **DELETE** `/api/users/{id}`
 - **Description**: Deletes a user from the system.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the user to be deleted.
@@ -708,7 +708,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | Bills API            | `/api/bills`      | Manages bill records, including CRUD operations.  | GET, POST, PUT, DELETE          | Yes         |
 | Budgets API          | `/api/budgets`    | Manages budget records, including CRUD operations.| GET, POST, PUT, DELETE          | Yes         |
 | Categories API       | `/api/categories` | Manages category records, including CRUD operations.| GET, POST, PUT, DELETE         | Yes         |
-| Users API            | `/users`          | Manages user records, including CRUD operations.  | GET, POST, PUT, DELETE          | Yes         |
+| Users API            | `/api/users`          | Manages user records, including CRUD operations.  | GET, POST, PUT, DELETE          | Yes         |
 | Transactions API     | `/api/transactions`| Manages transaction records, including CRUD operations.| GET, POST, PUT, DELETE      | Yes         |
 
 ---
