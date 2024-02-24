@@ -36,6 +36,10 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 # RESTful API implementation
 
+This documentation outlines the RESTful API developed using Spring Boot and Spring Data REST, designed to manage financial records including bills, budgets, transactions, and user accounts. The API adheres to the OpenAPI version 3 specification, enabling a standardized interface for interacting with the service. The API documentation is accessible in JSON format at the path [server_url]/v3/api-docs/. For ease of validation and testing, a Swagger UI interface is available at [server_url]/swagger-ui.html, providing a user-friendly way to explore and test the API's endpoints.
+
+![Swagger UI](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/swagger-ui.png)
+
 ## Endpoints
 
 ### Bills API
