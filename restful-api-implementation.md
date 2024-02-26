@@ -995,7 +995,91 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+# Caching Strategy for API Key Validation with Caffeine
+
+Our application utilizes Caffeine, a high-performance caching library for Java, to optimize API key validation. This strategy significantly reduces database load and network latency by caching API key validation checks. Below, we detail the implementation and configuration of our caching solution.
+
+## Configuration
+
+We've integrated Caffeine caching into our Spring Boot application using the following configuration:
+
+```java
+@Configuration
+@EnableCaching
+public class CacheConfig {
+
+    @Bean
+    public Caffeine<Object, Object> caffeineConfig() {
+        return Caffeine.newBuilder().expireAfterWrite(60, TimeUnit.MINUTES);
+    }
+
+    @Bean
+    public CacheManager cacheManager(Caffeine<Object, Object> caffeine) {
+        CaffeineCacheManager caffeineCacheManager = new CaffeineCacheManager();
+        caffeineCacheManager.setCaffeine(caffeine);
+        return caffeineCacheManager;
+    }
+}
+```
+
+### Key Components
+
+- **@EnableCaching**: Annotation to enable Spring's caching capabilities, allowing us to specify cache managers and cacheable operations within the application context.
+  
+- **Caffeine Configuration**: Defines the eviction policy for our cache. Here, we've set entries to expire 60 minutes after being written, helping manage stale data effectively.
+
+- **Cache Manager**: Configures the application to use Caffeine as the caching framework. It's responsible for managing cache instances, facilitating cache operations such as creation, fetching, and eviction.
+
+## Caching API Keys
+
+To minimize database access for API key validation, we cache the results of validation checks. Our `Application` entity represents the applications with access to our API, each identified by a unique API key:
+
+```java
+@Entity
+@Table(name = "applications")
+public class Application {
+    private String apiKey;
+    // Other entity fields and methods
+}
+```
+
+### Repository Caching
+
+We use Spring Data JPA for data access and have enabled caching for API key lookups in our `ApplicationRepository`:
+
+```java
+public interface ApplicationRepository extends JpaRepository<Application, UUID> {
+    @Cacheable(value = "applications", key = "#key")
+    Optional<Application> findApplicationByApiKey(String key);
+}
+```
+
+#### @Cacheable Annotation
+
+- **value**: Specifies the cache name (`"applications"`), corresponding to a collection of application entities.
+- **key**: The API key serves as the cache key, ensuring that repeated validation checks for the same API key hit the cache instead of the database.
+
+## Benefits of Caching
+
+This caching strategy offers several advantages:
+
+- **Reduced Database Load**: By caching API key validation checks, we significantly reduce the number of direct database queries, alleviating load on our database servers.
+
+- **Improved Performance**: Caching cuts down network latency involved in database calls, offering faster response times for API clients.
+
+- **Scalability**: The caching mechanism helps our application scale by efficiently handling a high volume of API requests without corresponding linear increases in database traffic.
+
+## Eviction Policy and Consistency
+
+- The eviction policy ensures that cache entries are automatically invalidated after a certain period (60 minutes in our configuration), mitigating the risk of stale data affecting application security or functionality.
+
+- For changes in API keys or permissions, the cache's time-to-live (TTL) ensures eventual consistency, where updates are reflected in the cache within the eviction period.
+
+## Future Enhancements
+
+- **Dynamic Cache Configuration**: Implementing a mechanism to adjust cache settings (e.g., TTL, maximum size) at runtime based on application load or other metrics.
+  
+- **User Authentication Caching**: Extending the caching strategy to user sessions or authentication tokens, further optimizing the security model as we introduce user authentication.
 
 ---
 
