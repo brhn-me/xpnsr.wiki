@@ -773,13 +773,27 @@ This project is a RESTful API developed with Spring Boot, designed to manage fin
 
 This project uses Gradle as the build tool and requires Java 17. The main external libraries and plugins include:
 
-- **Spring Boot** (version 3.2.2): For rapid application development.
-- **Spring Data JPA**: To interact with the database using Java Persistence API.
-- **Spring Data REST**: To expose JPA repositories as RESTful endpoints automatically.
-- **Springdoc OpenAPI**: For API documentation using OpenAPI 3.
-- **MapStruct**: For object mapping.
-- **MySQL Connector-J**: MySQL JDBC driver for database connectivity.
-- **JUnit**: For testing.
+- **Spring Boot (version 3.2.2)**: A framework for creating stand-alone, production-grade Spring-based applications with minimal configuration. It simplifies the bootstrapping and development of new Spring applications.
+
+- **Spring Data JPA**: Simplifies data access within the Java Persistence API. It abstracts boilerplate CRUD operations, providing a more streamlined way to interact with the database.
+
+- **Spring Data REST**: Automatically exposes Spring Data JPA repositories as RESTful endpoints, making it easier to build hypermedia-driven web services.
+
+- **Spring Security**: A powerful and highly customizable authentication and access-control framework. It ensures secure communication in your application by authenticating and authorizing users.
+
+- **Spring Boot Starter Web**: Provides all the dependencies needed to build web applications, including RESTful applications using Spring MVC. It uses Tomcat as the default embedded container.
+
+- **Spring Boot Starter Cache**: Offers generic support for caching. It allows the use of multiple caching configurations and simplifies cache abstraction in Spring applications.
+
+- **Springdoc OpenAPI**: Integrates with Spring Boot to produce OpenAPI 3 documentation for Spring Boot applications. It provides a rich UI to explore and test the API.
+
+- **MapStruct**: A code generator that simplifies the implementation of mappings between Java bean types, based on a convention-over-configuration approach.
+
+- **MySQL Connector-J**: The official JDBC driver for MySQL. It enables Java applications to connect to MySQL databases.
+
+- **JUnit**: A framework for writing repeatable tests. It is an instance of the xUnit architecture for unit testing frameworks.
+
+- **Caffeine Cache**: An in-memory caching library providing a high performance, near-optimal caching mechanism. It's intended for use in scaling applications that require a quick and efficient way to manage cached data.
 
 ## Setup Instructions
 
