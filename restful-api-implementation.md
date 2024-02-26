@@ -715,6 +715,22 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | Users API            | `/api/users`          | Manages user records, including CRUD operations.  | GET, POST, PUT, DELETE          | Yes         |
 | Transactions API     | `/api/transactions`| Manages transaction records, including CRUD operations.| GET, POST, PUT, DELETE      | Yes         |
 
+
+### API Authentication
+
+All requests to the API endpoints under `/api/` require authentication via an API key. You must include this API key in the request header as follows:
+
+- **Header Name**: `XPNSR-API-KEY`
+- **Sample API Key for Testing**: `c779c66a194f4ddfbc22a9e2dacb5835`
+
+Please replace the sample API key with your personal API key for production use. To include the API key in your requests, add the following header to each request:
+
+```
+XPNSR-API-KEY: c779c66a194f4ddfbc22a9e2dacb5835
+```
+
+This authentication method applies to all API endpoints documented below.
+
 ---
 
 This API will be used by the mobile app and web api frontend, also will be used by some data analysis tools in future
