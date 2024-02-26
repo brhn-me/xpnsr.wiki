@@ -1096,16 +1096,93 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+## Technical Implementation details of API Authorization
+
+Our goal was to secure API endpoints by requiring a valid API key for access, while having a user authentication mechanism was optional. For simplicity, we stripped user authentication for now and focused on implementing api key authorization only for the rest api end points. Since this api is stateless, it would have taken one extra call to database for every request, so we had to use caching mechanism to avoid unnecessary database calls. We used spring security, MySQL database with caffeine caching. We customized spring filter chains using a custom authorization filter in Spring Boot.
+
+## Design Overview
+
+### Storing API Keys
+
+- **Storage Mechanism**: API keys are stored within a `applications` database table. Each application accessing our API has a unique API key.
+- **Security Consideration**: API keys are sensitive; thus, storing them securely enables us to manage access effectively and revoke or update keys as needed.
+
+### Caching API Key Validations
+To reduce the overhead of database lookups for every API request, we cache the validation results of API keys. This approach decreases response times and database load. We implemented Caffeine caching, known for its high performance and efficiency. The cache expires after 60 minutes, balancing between performance and data freshness.
+
+## Technical Implementation
+
+### 1. Spring Security Configuration
+
+We leveraged Spring Security to enforce API key authentication across our API endpoints:
+
+- **General Approach**: By default, all requests are allowed. However, requests to `/api/` endpoints undergo API key validation.
+- **Custom Filter Integration**: A custom filter, `ApiKeyAuthFilter`, was developed to inspect requests for a valid API key in the `XPNSR-API-KEY` header.
+
+### 2. Caffeine Caching Setup
+
+Our caching configuration aims to optimize API key validation:
+- **Configuration Class**: Defined in `CacheConfig`, this setup specifies cache properties, such as expiration policy.
+- **Cache Manager**: Manages the caching logic, interfacing with Caffeine to store and retrieve validation results.
+
+### 3. API Key Validation Process
+
+The validation process involves checking the presence and validity of an API key with each request:
+
+- **Extraction and Verification**: The `ApiKeyAuthFilter` extracts the API key from incoming requests, consulting the cache to verify its validity.
+- **Database Fallback**: If a key isn't found in the cache, a database lookup is performed, and the result is cached for subsequent requests.
+- **Unauthorized Access Handling**: Requests with invalid or missing API keys are immediately rejected with a `401 Unauthorized` status, ensuring API security.
+
+### 4. Swagger UI Configuration
+
+To aid in API testing and documentation, we configured Swagger UI to prompt for an API key:
+
+- **Security Requirement Specification**: The OpenAPI configuration includes a security scheme for the API key, instructing Swagger UI to require an API key for trying out API endpoints.
+
+## Extensibility and Future Work
+
+While the current implementation focuses on API key validation, the architecture is designed for extensibility:
+
+- **User Authentication**: The system can be expanded to include user-based authentication mechanisms, such as JWT or OAuth2, for finer-grained access control.
+- **Role-Based Access Control (RBAC)**: Integrating RBAC would allow for differentiated access levels based on user roles, further enhancing security.
+
 
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+### Task Allocation
+
+| **Task** | **Student** | **Estimated Time** |
+|:--------:|:-----------:|:------------------:|
+| API Authorization | K H M Burhan Uddin | 1 day |
+| Swagger Modification | K H M Burhan Uddin | 6 hours |
+| Cache Mechanism | Mubasshar Ali | 1 day |
+| API Testing | Mubasshar Ali | 1 day |
+| Get All Users | K H M Burhan Uddin | 2 hours |
+| Get User by ID | K H M Burhan Uddin | 2 hours |
+| Create User | K H M Burhan Uddin | 2 hours |
+| Update User | K H M Burhan Uddin | 2 hours |
+| Delete User | K H M Burhan Uddin | 1 hours |
+| Get All Transactions | K H M Burhan Uddin | 2 hours |
+| Get Transaction by ID | K H M Burhan Uddin | 2 hours |
+| Create Transaction | K H M Burhan Uddin | 2 hours |
+| Update Transaction | K H M Burhan Uddin | 2 hours |
+| Delete Transaction | K H M Burhan Uddin | 1 hours |
+| Get All Categories | K H M Burhan Uddin | 2 hours |
+| Get Category by ID | K H M Burhan Uddin | 2 hours |
+| Create Category | K H M Burhan Uddin | 2 hours |
+| Update Category | K H M Burhan Uddin | 2 hours |
+| Delete Category | K H M Burhan Uddin | 1 hours |
+| Get All Bills | Mubasshar Ali | 2 hours |
+| Get Bill by ID | Mubasshar Ali | 2 hours |
+| Create Bill | Mubasshar Ali | 2 hours |
+| Update Bill | Mubasshar Ali | 2 hours |
+| Delete Bill | Mubasshar Ali | 1 hours |
+| Get All Budgets | Mubasshar Ali | 2 hours |
+| Get Budget by ID | Mubasshar Ali | 2 hours |
+| Create Budget | Mubasshar Ali | 2 hours |
+| Update Budget | Mubasshar Ali | 2 hours |
+| Delete Budget | Mubasshar Ali | 1 hours |
+
 
 
