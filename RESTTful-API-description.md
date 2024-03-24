@@ -242,7 +242,7 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 # API Usage
-
+![](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/usecases.png)
 
 ### Client 1: Cost Tracker Mobile App
 
