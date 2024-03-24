@@ -205,9 +205,22 @@ Connectedness in our API is achieved by ensuring that each resource response inc
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+
+| **Task** | **Student** | **Estimated Time** |
+|:--------:|:-----------:|:------------------:|
+| Design Hypermedia for User Endpoints | K H M Burhan Uddin | 2 hours |
+| Implement Hypermedia for User Endpoints | K H M Burhan Uddin | 2 hours |
+| Test Hypermedia for User Endpoints | Mubasshar Ali | 2 hours |
+| Design Hypermedia for Transaction Endpoints | Mubasshar Ali | 2 hours |
+| Implement Hypermedia for Transaction Endpoints | Mubasshar Ali | 2 hours |
+| Test Hypermedia for Transaction Endpoints | K H M Burhan Uddin | 2 hours |
+| Design Hypermedia for Category Endpoints | K H M Burhan Uddin | 2 hours |
+| Implement Hypermedia for Category Endpoints | K H M Burhan Uddin | 2 hours |
+| Test Hypermedia for Category Endpoints | Mubasshar Ali | 2 hours |
+| Design Hypermedia for Bill Endpoints | Mubasshar Ali | 2 hours |
+| Implement Hypermedia for Bill Endpoints | Mubasshar Ali | 2 hours |
+| Test Hypermedia for Bill Endpoints | K H M Burhan Uddin | 2 hours |
+| Design Hypermedia for Budget Endpoints | K H M Burhan Uddin | 2 hours |
+| Implement Hypermedia for Budget Endpoints | K H M Burhan Uddin | 2 hours |
+| Test Hypermedia for Budget Endpoints | Mubasshar Ali | 2 hours |
+| Review and Refactor Hypermedia Implementation | Both | 4 hours |
