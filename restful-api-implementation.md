@@ -34,6 +34,47 @@ You can get a maximum of 20 points after completing this section. More detailed 
 
 ---
 
+### Architecture Overview
+
+The REST API employs a layered architecture that emphasizes separation of concerns, ensuring each component focuses on a specific aspect of the application's functionality. This structure enhances scalability and maintainability, facilitating the development and management of complex systems. Below is an overview of the key components within this architecture:
+
+- **Data Models**: The foundation of the application, data models define the structure of data. Entities such as `User`, `Category`, `Transaction`, `Budget`, and `Bill` are essential to the domain. These models leverage JPA annotations for object-relational mapping and to enforce validation constraints, ensuring the integrity and consistency of data across the application.
+
+- **Repositories**: Acting as the data access layer, repositories provide an abstraction over the underlying database interactions. Utilizing Spring Data JPA, repositories like `UserRepository`, `CategoryRepository`, `TransactionRepository`, `BudgetRepository`, and `BillRepository` simplify CRUD operations. This abstraction layer streamlines data manipulation, reducing boilerplate code and facilitating a clean separation between the application's business logic and database operations.
+
+- **Services**: The service layer encapsulates the application's business logic. It mediates interactions between the API's controllers and its repositories, processing data, applying business rules, and ensuring data validity. Services such as `TransactionService` play a crucial role in executing the core functionalities of the application, bridging the gap between the data models and the APIs that expose them to clients.
+
+- **DTOs (Data Transfer Objects)**: DTOs serve as intermediaries for data transfer between the client-side and the server-side of the application. They abstract the internal representation of data models, simplifying the data exposed to clients. DTOs, exemplified by `TransactionDTO`, ensure that sensitive or irrelevant entity details are not disclosed in API responses, enhancing security and reducing payload size.
+
+- **Mappers**: To facilitate the translation between entities and DTOs, mappers are employed. These components handle the conversion of data models to DTOs and vice versa, maintaining a clear boundary between the API's external interfaces and its internal domain models. Mappers ensure that changes to the data layer do not directly impact the API's contract with its consumers.
+
+- **Controllers (APIs)**: Controllers are the entry points to the API, handling incoming HTTP requests and generating appropriate responses. By defining endpoints for accessing and manipulating the application's resources, controllers implement the RESTful principles that guide the API's design. Utilizing Spring MVC annotations, controllers such as `TransactionApi`, `UserApi`, `CategoryApi`, `BudgetApi`, and `BillApi` organize the routing of requests and the assembly of responses, ensuring a coherent and intuitive API structure.
+
+### Data Loader
+
+The Data Loader component plays a crucial role in initializing the application with sample data upon startup, ensuring that the application's database is pre-populated with essential data for immediate use. This component leverages Spring's `CommandLineRunner` interface to execute its data-loading logic once the application context is fully loaded and the application has started.
+
+- **Functionality**: The DataLoader automatically checks for the presence of data in each repository (`UserRepository`, `CategoryRepository`, etc.). If no data is found, it proceeds to insert predefined sets of data into the database. This includes creating sample users, transactions, categories, budgets, and bills, facilitating immediate interaction with the API for testing and development purposes.
+
+### Entity and DTO Validations
+
+To maintain data integrity and ensure that the API clients submit valid data, the application extensively uses entity and DTO validations.
+
+- **Entity Validation**: Entities are annotated with JPA and Jakarta Bean Validation annotations to enforce constraints at the database level and during the persistence lifecycle. For instance, `@NotNull`, `@Size`, and `@Min` annotations ensure that fields such as transaction amounts, user names, and category names meet specified criteria before an entity is persisted or updated in the database.
+  
+- **DTO Validation**: Similar to entities, DTOs employ validation annotations to ensure that data received from API clients adheres to defined constraints. These validations are performed at the controller level before the data is mapped to entities or processed by the service layer, providing an early validation mechanism that prevents invalid data from propagating through the system.
+
+### Exception Handlers
+
+Exception handling in the API is centralized through the use of `@ControllerAdvice` annotated components, which enable global exception handling across all controllers.
+
+- **Custom Exceptions**: The application defines several custom exception classes (`NotFoundError`, `BadRequestError`, `UserExistsError`, etc.), each associated with specific HTTP status codes via `@ResponseStatus` annotations. These exceptions are used throughout the service layer to indicate various error states.
+  
+- **Global Exception Handler**: The `GlobalExceptionHandler` class captures exceptions thrown during the handling of HTTP requests and constructs appropriate `ResponseEntity` objects encapsulating error details. This class handles:
+  - **Custom Application Exceptions**: Converts custom exceptions to HTTP responses with the correct status codes and error messages.
+  - **Validation Exceptions**: Catches validation-related exceptions (e.g., `MethodArgumentNotValidException`) and returns a detailed response with validation errors.
+  - **Generic Exceptions**: Ensures that any unhandled exceptions are caught and returned as `500 Internal Server Error` responses, preventing sensitive error information from being exposed to clients.
+
 # RESTful API implementation
 
 
