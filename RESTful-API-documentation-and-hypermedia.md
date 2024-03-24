@@ -61,7 +61,73 @@ Include a state diagram of your application, with all the application states. Ea
 </details>
 
 ---
+
+### Introduction to HATEOAS in the API
+
+The API uses the HATEOAS principle to make the API self-discoverable. It returns relevant hypermedia links with each response, allowing clients to navigate the available actions and resources without prior knowledge of the API structure. This document details the hypermedia implementation for each entity: `Budget`, `Category`, `Transaction`, `User`, and `Bill`.
+
+### Hypermedia Implementation
+
+#### User
+
+- **URI**: `/users/{userId}`
+- **Attributes**: ID, activated, created date, last modified date, created by, first name, last name, login, password hash, email.
+- **Links**:
+  - `self`: Link to the user's own resource.
+  - `bills`: Link to the user's bills.
+  - `budgets`: Link to the user's budgets.
+  - `transactions`: Link to the user's transactions.
+
+#### Category
+
+- **URI**: `/categories/{categoryId}`
+- **Attributes**: ID, name, icon, description, parent ID.
+- **Links**:
+  - `self`: Direct link to this category.
+  - `parentCategory`: Link to the parent category, if any.
+
+#### Budget
+
+- **URI**: `/budgets/{budgetId}`
+- **Attributes**: ID, amount, currency, title, category ID, description.
+- **Links**:
+  - `self`: Link to the budget's own resource.
+  - `category`: Link to the associated category.
+
+#### Transaction
+
+- **URI**: `/transactions/{transactionId}`
+- **Attributes**: ID, amount, due, date, currency, city, country, title, description, primary category ID, secondary category ID, type.
+- **Links**:
+  - `self`: Link to the transaction's own resource.
+  - `primaryCategory`: Link to the transaction's primary category.
+  - `secondaryCategory`: Link to the transaction's secondary category, if any.
+
+#### Bill
+
+- **URI**: `/bills/{billId}`
+- **Attributes**: ID, amount, tenure, user ID, category ID.
+- **Links**:
+  - `self`: Direct link to the bill's resource.
+  - `user`: Link to the associated user.
+  - `category`: Link to the associated category.
+
 ![](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.hypermedia.diagram.png)
+
+### Navigating the API
+
+Clients start at a root URI and use the provided links to navigate the API. For example, retrieving a user's details provides links to their bills, budgets, and transactions. Each entity's response includes a `self` link for direct access to the entity and other relevant links based on the entity's relationships.
+
+### Implementing Hypermedia in Responses
+
+The API uses the Spring HATEOAS library to embed links in responses dynamically. For example, when returning a `Transaction` entity, the API includes hypermedia links to the transaction itself, its categories, and other related resources. This is achieved using the `EntityModel` wrapper, which enhances the response with `_links`:
+
+```java
+EntityModel<TransactionDTO> entityModel = EntityModel.of(transactionDTO);
+entityModel.add(linkTo(methodOn(TransactionApi.class).get(transactionDTO.getId())).withSelfRel());
+entityModel.add(linkTo(methodOn(CategoryApi.class).getCategory(transactionDTO.getPrimaryCategoryId())).withRel("primaryCategory"));
+// Additional links as necessary
+```
 
 
 ---
