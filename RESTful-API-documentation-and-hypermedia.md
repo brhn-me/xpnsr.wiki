@@ -183,7 +183,23 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+### Justification on Hypermedia Implementation
+
+#### Custom Link Relations
+
+Our API introduces a few custom link relations to better describe the relationships specific to our domain concerning financial transactions, budgets, bills, and categories. These custom relations are:
+
+- `primaryCategory` and `secondaryCategory`: These relations are used to link a `Transaction` to its categorized spending or income sources. The standard set doesn't offer relations that accurately represent the hierarchical nature of our categorization system, especially where transactions might span multiple categories.
+- `parentCategory`: This relation links a `Category` to its parent in the case of nested categories, providing a clear path for navigating category hierarchies. This specific relation is essential for understanding the structure of categories within the application and does not have a direct counterpart in the standard set.
+
+#### Achieving Connectedness
+
+Connectedness in our API is achieved by ensuring that each resource response includes hypermedia links not only to itself (`self` relation) but also to related resources and actions. This approach allows clients to navigate the API dynamically, discovering available resources and actions without prior knowledge of the API's structure. Here’s how connectedness is manifested:
+
+- **Navigational Links:** Resources include links to related entities and collections, enabling clients to explore related data intuitively. For example, a `User` resource includes links to their `transactions`, `bills`, and `budgets`, allowing clients to navigate the API from a user-centric viewpoint.
+
+- **Actionable Links:** Beyond navigational links, our API includes links that represent actions that can be performed, such as updating or deleting a resource. These links are presented contextually, where applicable, to guide clients on possible next steps.
+- **Self-Discovery:** The use of hypermedia links, particularly with custom relations tailored to our domain, enables a level of self-discovery for clients. By following links, clients can understand the API's structure and relationships between resources, promoting a discoverable and explorable API landscape.
 
 
 ---
