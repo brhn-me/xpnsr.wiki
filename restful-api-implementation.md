@@ -50,6 +50,9 @@ The REST API employs a layered architecture that emphasizes separation of concer
 
 - **Controllers (APIs)**: Controllers are the entry points to the API, handling incoming HTTP requests and generating appropriate responses. By defining endpoints for accessing and manipulating the application's resources, controllers implement the RESTful principles that guide the API's design. Utilizing Spring MVC annotations, controllers such as `TransactionApi`, `UserApi`, `CategoryApi`, `BudgetApi`, and `BillApi` organize the routing of requests and the assembly of responses, ensuring a coherent and intuitive API structure.
 
+![](https://www.interviewbit.com/blog/wp-content/uploads/2022/06/Spring-Boot-Architecture-1-601x1024.png)
+[Image Source](https://www.interviewbit.com/blog/wp-content/uploads/2022/06/Spring-Boot-Architecture-1-601x1024.png)
+
 ### Data Loader
 
 The Data Loader component plays a crucial role in initializing the application with sample data upon startup, ensuring that the application's database is pre-populated with essential data for immediate use. This component leverages Spring's `CommandLineRunner` interface to execute its data-loading logic once the application context is fully loaded and the application has started.
