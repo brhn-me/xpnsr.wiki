@@ -164,7 +164,665 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+This documentation outlines the RESTful API developed using Spring Boot and Spring Data REST, designed to manage financial records including bills, budgets, transactions, and user accounts. The API adheres to the OpenAPI version 3 specification, enabling a standardized interface for interacting with the service. The API documentation is accessible in JSON format at the path `[server_url]/v3/api-docs/`. For ease of validation and testing, a Swagger UI interface is available at `[server_url]/swagger-ui.html`, providing a user-friendly way to explore and test the API's endpoints.
+
+![Swagger UI](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/swagger-ui.png)
+
+## Endpoints
+
+### Bills API
+
+#### Get All Bills
+- **GET** `/api/bills`
+- **Description**: Retrieves a paginated list of all bills. Allows sorting and paging through bills.
+- **Query Parameters**:
+  - `page` (optional): Zero-based page index (0..N). Defaults to 0.
+  - `size` (optional): The size of the page to be returned. Defaults to 20.
+  - `sort` (optional): Sorting criteria in the format: `property,(asc|desc)`. Supports multiple criteria. Default sort order is ascending.
+- **Responses**:
+  - `200 OK`: Successfully returns a paginated list of bills.
+    - **Content-Type**: `application/hal+json`, `application/x-spring-data-compact+json`, `text/uri-list`
+    - **Body**: 
+      ```json
+      {
+        "_embedded": {
+          "bills": [
+            {
+              "tenure": 12,
+              "amount": 100.00,
+              "categoryId": "utilities",
+              "_links": {
+                "self": {
+                  "href": "/bills/1"
+                }
+              }
+            }
+          ]
+        },
+        "_links": {
+          "self": {
+            "href": "/bills"
+          }
+        },
+        "page": {
+          "size": 20,
+          "totalElements": 1,
+          "totalPages": 1,
+          "number": 0
+        }
+      }
+      ```
+
+#### Get Bill by ID
+- **GET** `/api/bills/{id}`
+- **Description**: Retrieves a specific bill by its ID.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the bill.
+- **Responses**:
+  - `200 OK`: Successfully returns the details of the requested bill.
+    - **Content-Type**: `application/json`
+    - **Body**: Detailed information about the bill identified by the provided ID.
+  - `404 Not Found`: If the requested bill does not exist.
+
+#### Create Bill
+
+- **POST** `/api/bills`
+- **Description**: Creates a new bill record in the system.
+- **Request Body** (application/json): 
+  - **Schema**: `BillDTO`
+  - **Required**: `amount`, `categoryId`, `tenure`, `user`
+  - **Example**:
+    ```json
+    {
+      "amount": 100.00,
+      "categoryId": "utilities",
+      "tenure": 12,
+      "user": "user123"
+    }
+    ```
+- **Responses**:
+  - `201 Created`: Bill created successfully. Returns the created bill details.
+    - **Content-Type**: `application/json`
+    - **Body**: 
+      ```json
+      {
+        "tenure": 12,
+        "amount": 100.00,
+        "categoryId": "utilities",
+        "_links": {
+          "self": {
+            "href": "/bills/1"
+          }
+        }
+      }
+      ```
+
+#### Update Bill
+
+- **PUT** `/api/bills/{id}`
+- **Description**: Updates an existing bill in the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the bill to be updated.
+- **Request Body** (application/json):
+  - **Schema**: `BillDTO`
+  - **Example**:
+    ```json
+    {
+      "amount": 120.00,
+      "categoryId": "utilities",
+      "tenure": 12,
+      "user": "user123"
+    }
+    ```
+- **Responses**:
+  - `200 OK`: Bill updated successfully. Returns the updated bill details.
+    - **Content-Type**: `application/json`
+    - **Body**: Contains the updated bill information.
+  - `404 Not Found`: If the requested bill does not exist.
+
+#### Delete Bill
+
+- **DELETE** `/api/bills/{id}`
+- **Description**: Deletes a bill from the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the bill to be deleted.
+- **Responses**:
+  - `204 No Content`: Bill deleted successfully.
+  - `404 Not Found`: If the requested bill does not exist.
+
+
+### Budgets API
+
+#### Get All Budgets
+
+- **GET** `/api/budgets`
+- **Description**: Retrieves a paginated list of all budgets. Allows sorting and paging through budgets.
+- **Query Parameters**: Similar to "Get All Bills".
+- **Responses**:
+  - `200 OK`: Successfully returns a paginated list of budgets.
+    - **Content-Type**: `application/hal+json`
+    - **Body**: Similar structure to the bills endpoint, adapted for budgets.
+
+#### Get Budget by ID
+
+- **GET** `/api/budgets/{id}`
+- **Description**: Retrieves a specific budget by its ID.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the budget.
+- **Responses**:
+  - `200 OK`: Successfully returns the details of the requested budget.
+    - **Content-Type**: `application/json`
+    - **Body**: Detailed information about the budget identified by the provided ID.
+  - `404 Not Found`: If the requested budget does not exist.
+
+#### Create Budget
+
+- **POST** `/api/budgets`
+- **Description**: Creates a new budget record in the system.
+- **Request Body** (application/json):
+  - **Schema**: `BudgetDTO`
+  - **Required**: `amount`, `category`, `title`, `user`
+  - **Example**:
+    ```json
+    {
+      "title": "Monthly Savings",
+      "description": "Savings for emergency fund",
+      "amount": 500.00,
+      "currency": "USD",
+      "category": "savings",
+      "user": "user123"
+    }
+    ```
+- **Responses**:
+  - `201 Created`: Budget created successfully. Returns the created budget details.
+    - **Content-Type**: `application/json`
+    - **Body**: Similar to the bill creation response, adapted for budgets.
+
+#### Update Budget
+
+- **PUT** `/api/budgets/{id}`
+- **Description**: Updates an existing budget in the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the budget to be updated.
+- **Request Body** (application/json):
+  - **Schema**: `BudgetDTO`
+  - **Example**:
+    ```json
+    {
+      "title": "Monthly Savings",
+      "description": "Savings for emergency fund",
+      "amount": 500.00,
+      "currency": "USD",
+      "category": "savings",
+      "user": "user123"
+    }
+    ```
+- **Responses**:
+  - `200 OK`: Budget updated successfully. Returns the updated budget details.
+    - **Content-Type**: `application/json`
+    - **Body**: Contains the updated budget information.
+  - `404 Not Found`: If the requested budget does not exist.
+
+#### Delete Budget
+
+- **DELETE** `/api/budgets/{id}`
+- **Description**: Deletes a budget from the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the budget to be deleted.
+- **Responses**:
+  - `204 No Content`: Budget deleted successfully.
+  - `404 Not Found`: If the requested budget does not exist.
+
+
+### Categories API
+
+#### Get All Categories
+
+- **GET** `/api/categories`
+- **Description**: Retrieves a list of all categories, supporting pagination.
+- **Query Parameters**: Similar to "Get All Bills".
+- **Responses**:
+  - `200 OK`: Successfully returns a list of categories.
+    - **Content-Type**: `application/hal+json`
+    - **Body**: Similar structure to the bills endpoint, adapted for categories.
+
+#### Get Category by ID
+
+- **GET** `/api/categories/{id}`
+- **Description**: Retrieves a specific category by its ID.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the category.
+- **Responses**:
+  - `200 OK`: Successfully returns the details of the requested category.
+    - **Content-Type**: `application/json`
+    - **Body**: Detailed information about the category identified by the provided ID.
+  - `404 Not Found`: If the requested category does not exist.
+
+#### Create Category
+
+- **POST** `/api/categories`
+- **Description**: Adds a new category to the system.
+- **Request Body** (application/json):
+  - **Schema**: `CategoryDTO`
+  - **Required**: `name`, `type`
+  - **Example**:
+    ```json
+    {
+      "name": "Utilities",
+      "type": "EXPENSE",
+      "description": "Monthly utility bills",
+      "icon": "utilities-icon"
+    }
+    ```
+- **Responses**:
+  - `201 Created`: Category created successfully. Returns the created category details.
+    - **Content-Type**: `application/json`
+    - **Body**: Similar to the bill creation response, adapted for categories.
+
+#### Update Category
+
+- **PUT** `/api/categories/{id}`
+- **Description**: Updates an existing category in the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the category to be updated.
+- **Request Body** (application/json):
+  - **Schema**: `CategoryDTO`
+  - **Example**:
+    ```json
+    {
+      "name": "Utilities",
+      "type": "EXPENSE",
+      "description": "Monthly utility bills",
+      "icon": "utilities-icon"
+    }
+    ```
+- **Responses**:
+  - `200 OK`: Category updated successfully. Returns the updated category details.
+    - **Content-Type**: `application/json`
+    - **Body**: Contains the updated category information.
+  - `404 Not Found`: If the requested category does not exist.
+
+#### Delete Category
+
+- **DELETE** `/api/categories/{id}`
+- **Description**: Deletes a category from the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the category to be deleted.
+- **Responses**:
+  - `204 No Content`: Category deleted successfully.
+  - `404 Not Found`: If the requested category does not exist.
+
+
+### Users API
+
+#### Get All Users
+
+- **GET** `/api/users`
+- **Description**: Retrieves a paginated list of users. Supports sorting and paging.
+- **Query Parameters**: Similar to "Get All Bills".
+- **Responses**:
+  - `200 OK`: Successfully returns a list of users.
+    - **Content-Type**: `application/hal+json`
+    - **Body**: Adapt the structure to users, including relevant user fields.
+
+#### Get User by ID
+
+- **GET** `/api/users/{id}`
+- **Description**: Retrieves a specific user by their ID.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the user.
+- **Responses**:
+  - `200 OK`: Successfully returns the details of the requested user.
+    - **Content-Type**: `application/json`
+    - **Body**: Detailed information about the user identified by the provided ID.
+  - `404 Not Found`: If the requested user does not exist.
+
+#### Create User
+
+- **POST** `/api/users`
+- **Description**: Registers a new user in the system.
+- **Request Body** (application/json):
+  - **Schema**: `UserDTO`
+  - **Required**: `firstName`, `login`, `passwordHash`
+  - **Example**:
+    ```json
+    {
+      "login": "newuser",
+      "passwordHash": "hashedpassword",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "johndoe@example.com",
+      "activated": true
+    }
+    ```
+- **Responses**:
+  - `201 Created`: User created successfully. Includes the user's details.
+    - **Content-Type**: `application/json`
+    - **Body**: Returns the newly created user's details, excluding sensitive information like the password hash.
+
+#### Update User
+
+- **PUT** `/api/users/{id}`
+- **Description**: Updates an existing user in the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the user to be updated.
+- **Request Body** (application/json):
+  - **Schema**: `UserDTO`
+  - **Example**:
+    ```json
+    {
+      "login": "newuser",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "johndoe@example.com",
+      "activated": true
+    }
+    ```
+- **Responses**:
+  - `200 OK`: User updated successfully. Returns the updated user details.
+    - **Content-Type**: `application/json`
+    - **Body**: Contains the updated user information.
+  - `404 Not Found`: If the requested user does not exist.
+
+#### Delete User
+
+- **DELETE** `/api/users/{id}`
+- **Description**: Deletes a user from the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the user to be deleted.
+- **Responses**:
+  - `204 No Content`: User deleted successfully.
+  - `404 Not Found`: If the requested user does not exist.
+
+
+### Transactions API
+
+#### Get All Transactions
+
+- **GET** `/api/transactions`
+- **Description**: Retrieves a paginated list of transactions. Allows sorting and paging.
+- **Query Parameters**: Similar to "Get All Bills".
+- **Responses**:
+  - `200 OK`: Successfully returns a paginated list of transactions.
+    - **Content-Type**: `application/hal+json`
+    - **Body**: Adapted structure for transactions, including relevant fields.
+
+#### Get Transaction by ID
+
+- **GET** `/api/transactions/{id}`
+- **Description**: Retrieves a specific transaction by its ID.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the transaction.
+- **Responses**:
+  - `200 OK`: Successfully returns the details of the requested transaction.
+    - **Content-Type**: `application/json`
+    - **Body**: Detailed information about the transaction identified by the provided ID.
+  - `404 Not Found`: If the requested transaction does not exist.
+
+#### Create Transaction
+
+- **POST** `/api/transactions`
+- **Description**: Records a new transaction in the system.
+- **Request Body** (application/json):
+  - **Schema**: `TransactionDTO`
+  - **Required**: `amount`, `currency`, `date`, `primaryCategory`, `secondaryCategory`, `type`, `user`
+  - **Example**:
+    ```json
+    {
+      "date": "2023-01-15T00:00:00Z",
+      "type": "EXPENSE",
+      "amount": 150.00,
+      "currency": "USD",
+      "title": "Groceries",
+      "primaryCategoryId": "groceries",
+      "secondaryCategoryId": "",
+      "user": "user123",
+      "description": "Weekly groceries"
+    }
+    ```
+- **Responses**:
+  - `201 Created`: Transaction added successfully. Returns the details of the added transaction.
+    - **Content-Type**: `application/json`
+    - **Body**: Similar to the bill creation response, adapted for transactions.
+
+#### Update Transaction
+
+- **PUT** `/api/transactions/{id}`
+- **Description**: Updates an existing transaction in the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the transaction to be updated.
+- **Request Body** (application/json):
+  - **Schema**: `TransactionDTO`
+  - **Example**:
+    ```json
+    {
+      "date": "2023-01-15T00:00:00Z",
+      "type": "EXPENSE",
+      "amount": 150.00,
+      "currency": "USD",
+      "title": "Groceries",
+      "primaryCategoryId": "groceries",
+      "secondaryCategoryId": "",
+      "user": "user123",
+      "description": "Weekly groceries"
+    }
+    ```
+- **Responses**:
+  - `200 OK`: Transaction updated successfully. Returns the updated transaction details.
+    - **Content-Type**: `application/json`
+    - **Body**: Contains the updated transaction information.
+  - `404 Not Found`: If the requested transaction does not exist.
+
+#### Delete Transaction
+
+- **DELETE** `/api/transactions/{id}`
+- **Description**: Deletes a transaction from the system.
+- **Path Parameters**:
+  - `id` (required): The unique identifier of the transaction to be deleted.
+- **Responses**:
+  - `204 No Content`: Transaction deleted successfully.
+  - `404 Not Found`: If the requested transaction does not exist.
+
+
+---
+
+## Schemas
+
+### UserDTO
+
+```json
+{
+  "type": "object",
+  "required": ["email", "firstName", "lastName"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "firstName": {
+      "type": "string",
+      "maxLength": 50,
+      "minLength": 0
+    },
+    "lastName": {
+      "type": "string",
+      "maxLength": 50,
+      "minLength": 0
+    },
+    "email": {
+      "type": "string"
+    },
+    "activated": {
+      "type": "boolean"
+    }
+  }
+}
+```
+### TransactionDTO
+```json
+{
+  "type": "object",
+  "required": ["amount", "currency", "date", "primaryCategoryId", "type"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["EARNING", "EXPENSE"]
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "due": {
+      "type": "number",
+      "minimum": 0
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 0
+    },
+    "currency": {
+      "type": "string",
+      "maxLength": 10,
+      "minLength": 1
+    },
+    "city": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 0
+    },
+    "country": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 0
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 255,
+      "minLength": 0
+    },
+    "tags": {
+      "type": "string",
+      "maxLength": 255,
+      "minLength": 0
+    },
+    "primaryCategoryId": {
+      "type": "string"
+    },
+    "secondaryCategoryId": {
+      "type": "string"
+    }
+  }
+}
+```
+
+###  CategoryDTO
+```json
+{
+  "type": "object",
+  "required": ["name", "type"],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "enum": ["EARNING", "EXPENSE"]
+    },
+    "icon": {
+      "type": "string",
+      "maxLength": 50,
+      "minLength": 0
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 255,
+      "minLength": 0
+    },
+    "parentId": {
+      "type": "string"
+    }
+  }
+}
+```
+### BudgetDTO
+```json
+{
+  "type": "object",
+  "required": ["amount", "categoryId", "currency", "title", "userId"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 255,
+      "minLength": 0
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "maxLength": 10,
+      "minLength": 1
+    },
+    "categoryId": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "integer",
+      "format": "int64"
+    }
+  }
+}
+```
+### BillDTO
+
+```json
+{
+  "type": "object",
+  "required": ["amount", "categoryId", "tenure"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "tenure": {
+      "type": "integer",
+      "format": "int32",
+      "minimum": 0
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "categoryId": {
+      "type": "string"
+    }
+  }
+}
+```
 
 
 ---
