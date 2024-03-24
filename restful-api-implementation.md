@@ -361,7 +361,36 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+### Schema Validation in the Application
+
+Schema validation in the application ensures that data integrity is maintained and that only valid data is accepted and processed. This validation occurs at multiple layers within the application architecture, primarily focusing on Data Transfer Objects (DTOs), entities, and during the persistence operations. This multi-layered approach to validation helps in catching errors early in the request processing pipeline, improving data quality, and providing clear feedback to clients.
+
+#### DTO Validation
+
+Data Transfer Objects (DTOs) serve as the data carriers between the client and the server. Validations on DTOs are enforced using Jakarta Bean Validation annotations, ensuring that the incoming data from the clients meets the application’s requirements before any processing occurs.
+
+- **`@NotNull`, `@NotBlank`, `@Email`, and `@Size`**: These annotations are used to ensure that required fields are present, non-empty, and conform to specific constraints such as length limits or email formats. For example, the `UserDTO` class uses `@NotBlank` and `@Email` to validate that the email field is not blank and is a valid email address, respectively.
+  
+- **`@Min`**: This annotation ensures that numerical fields, such as `amount` in `TransactionDTO` and `tenure` in `BillDTO`, are greater than or equal to a specified minimum value, reinforcing business rules directly at the data entry point.
+
+#### Entity Validation
+
+Similar to DTOs, entity classes are annotated with validation constraints to safeguard the application’s data integrity at the model level. These constraints are enforced by the JPA provider during the persistence operations to the database.
+
+- **Constraints on entities**: Ensure that the data being saved or updated in the database adheres to the defined rules. For instance, the `@Column(nullable = false)` annotation combined with `@NotNull` in entity classes like `Transaction` ensures that essential fields such as `date`, `type`, and `amount` cannot be null.
+
+#### Persistence Layer Validation
+
+During the persistence operations, JPA works alongside the validation constraints defined in the entity classes to enforce data integrity. This layer of validation acts as a final check before data is persisted to the database, catching any violations of constraints that could potentially compromise data integrity.
+
+- **Automatic Validation**: When an attempt is made to persist or update an entity, the JPA provider automatically triggers the validation constraints defined in the entity class. If any constraint violations are found, a `ConstraintViolationException` is thrown, preventing the operation and ensuring that only valid data is stored in the database.
+
+#### Exception Handling for Validation Errors
+
+The application implements a global exception handling mechanism to catch and respond to validation errors gracefully.
+
+- **Custom Exception Handling**: The application defines custom exceptions for different error scenarios, including validation errors. The `GlobalExceptionHandler` class captures these exceptions and formats them into user-friendly error messages sent back to the client, facilitating debugging and correction of data submissions.
+
 
 ---
 
