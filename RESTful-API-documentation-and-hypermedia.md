@@ -61,8 +61,8 @@ Include a state diagram of your application, with all the application states. Ea
 </details>
 
 ---
+![](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.hypermedia.diagram.png)
 
-:pencil2: *Draw here your state machine diagram*
 
 ---
 
