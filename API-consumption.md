@@ -59,7 +59,82 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+
+
+
+# XPNSR Client Application Documentation
+
+## Application Overview
+
+The XPNSR Client Application is a React-based front-end interface for the XPNSR financial management system. It provides users with a dynamic and responsive web interface to manage their finances effectively. The application facilitates interactions with a comprehensive backend API to handle operations related to budgets, transactions, bills, and financial categorization. This interface is designed to be user-friendly, allowing both technical and non-technical users to navigate and manage their financial data easily.
+
+## Goals of the Client Application
+
+The client application aims to:
+
+- **User-Friendly Interface**: Deliver a straightforward and intuitive user interface that simplifies the complexities of financial management.
+- **Real-Time Data Interaction**: Provide capabilities for real-time interaction with financial data, enabling immediate reflection of any additions, updates, or deletions.
+- **Accessibility and Mobility**: Ensure that the application is accessible on various devices, supporting users on-the-go with mobile responsiveness.
+- **Seamless Integration with API**: Utilize the XPNSR API efficiently to fetch, display, and manage data, ensuring a seamless and cohesive experience.
+
+## Benefits of Using the XPNSR Client Application
+
+Using the XPNSR Client Application provides several advantages:
+
+- **Centralized Financial Management**: Users can manage all aspects of their financial life from a single platform — from tracking transactions to managing bills and setting budgets.
+- **Enhanced Productivity**: With features like quick add forms and real-time updates, users can manage their finances more efficiently, saving time for other important tasks.
+- **Improved Financial Decisions**: The application provides analytical tools that help users make informed decisions based on their financial data.
+- **Customizable Views**: Users can tailor the dashboard and reports to match their preferences, focusing on the information that matters most to them.
+
+## Using the Application
+
+Users interact with the XPNSR Client Application through various dynamic pages:
+
+- **Transactions Page**: Users can add, edit, or delete transactions, with changes reflected in real-time.
+- **Budgets Page**: This page allows users to set up and adjust budgets, track their progress, and view historical budget data.
+- **Bills Page**: Users can manage recurring bills, set reminders, and check off payments as they are completed.
+- **Categories Page**: This section helps users organize their transactions into categories for better tracking and reporting.
+
+
+## User Benefits
+
+Users of the XPNSR web application can enjoy several benefits:
+
+- **Ease of Use**: The intuitive user interface simplifies the management of financial data.
+- **Accessibility**: Users can access their financial data from anywhere, anytime.
+- **Real-time Updates**: Immediate updates on transactions and budgets help users stay informed about their financial status.
+- **Customization**: Ability to customize categories and budgets based on personal financial goals.
+
+## XPNSR Client Application: Integration with React API
+
+The XPNSR Client Application leverages a Representational State Transfer (RESTful) API to empower users with comprehensive financial data management capabilities. This document outlines the interaction between the React application and each API endpoint.
+
+## API END POINTS
+
+| API           | Method | Endpoint               | Description                           |
+|---------------|--------|------------------------|---------------------------------------|
+| **User API**  | POST   | `/api/users/`          | Register a new user.                  |
+|               | GET    | `/api/users/{id}`      | Fetch details of a specific user.     |
+|               | PUT    | `/api/users/{id}`      | Modify existing user details.         |
+|               | DELETE | `/api/users/{id}`      | Remove a user from the system.        |
+| **Transaction API** | GET | `/api/transactions/?page=X&size=Y` | Retrieve all transactions with pagination. |
+|               | POST   | `/api/transactions/`   | Record a new transaction.             |
+|               | PUT    | `/api/transactions/{id}` | Edit details of an existing transaction. |
+|               | DELETE | `/api/transactions/{id}` | Delete a transaction record.         |
+| **Budget API**| GET    | `/api/budgets/?page=X&size=Y` | Fetch all budgets with pagination.  |
+|               | POST   | `/api/budgets/`        | Add a new budget.                     |
+|               | PUT    | `/api/budgets/{id}`    | Adjust the details of an existing budget. |
+|               | DELETE | `/api/budgets/{id}`    | Remove a budget.                      |
+| **Bill API**  | GET    | `/api/bills/?page=X&size=Y` | Get all bills with pagination.      |
+|               | POST   | `/api/bills/`          | Create a new bill.                    |
+|               | PUT    | `/api/bills/{id}`      | Update details of an existing bill.   |
+|               | DELETE | `/api/bills/{id}`      | Delete a bill entry.                  |
+| **Category API** | GET  | `/api/categories/?page=X&size=Y` | Display all categories with pagination. |
+|               | POST   | `/api/categories/`     | Introduce a new category.             |
+|               | PUT    | `/api/categories/{id}` | Change details of an existing category. |
+|               | DELETE | `/api/categories/{id}` | Eliminate a category.                 |
+
+
 
 ---
 
