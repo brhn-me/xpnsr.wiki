@@ -93,13 +93,34 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource Name       | Resource URL      | Resource Description                              | Supported Methods               | Implemented |
-|:---------------------:|:-----------------:|:-------------------------------------------------:|:-------------------------------:|:-----------:|
-| Bills API            | `/api/bills`      | Manages bill records, including CRUD operations.  | GET, POST, PUT, DELETE          | Yes         |
-| Budgets API          | `/api/budgets`    | Manages budget records, including CRUD operations.| GET, POST, PUT, DELETE          | Yes         |
-| Categories API       | `/api/categories` | Manages category records, including CRUD operations.| GET, POST, PUT, DELETE         | Yes         |
-| Users API            | `/api/users`          | Manages user records, including CRUD operations.  | GET, POST, PUT, DELETE          | Yes         |
-| Transactions API     | `/api/transactions`| Manages transaction records, including CRUD operations.| GET, POST, PUT, DELETE      | Yes         |
+| Resource Name       | Resource URL             | Method | Description                                                                              | Parameter Description                           | Implemented |
+|---------------------|--------------------------|--------|------------------------------------------------------------------------------------------|-------------------------------------------------|-------------|
+| Bills API           | `/api/bills`             | GET    | Retrieves a paginated list of bills.                                                     | Optional: page, size, sort                      | Yes         |
+| Bills API           | `/api/bills`             | POST   | Creates a new bill record.                                                               | Body: Bill details                              | Yes         |
+| Bills API           | `/api/bills/{id}`        | GET    | Retrieves a specific bill by ID.                                                         | Path: id (Bill ID)                              | Yes         |
+| Bills API           | `/api/bills/{id}`        | PUT    | Updates an existing bill record identified by ID.                                        | Path: id (Bill ID), Body: Bill details          | Yes         |
+| Bills API           | `/api/bills/{id}`        | DELETE | Deletes a bill record identified by ID.                                                  | Path: id (Bill ID)                              | Yes         |
+| Budgets API         | `/api/budgets`           | GET    | Retrieves a paginated list of budgets.                                                   | Optional: page, size, sort                      | Yes         |
+| Budgets API         | `/api/budgets`           | POST   | Creates a new budget record.                                                             | Body: Budget details                            | Yes         |
+| Budgets API         | `/api/budgets/{id}`      | GET    | Retrieves a specific budget by ID.                                                       | Path: id (Budget ID)                            | Yes         |
+| Budgets API         | `/api/budgets/{id}`      | PUT    | Updates an existing budget record identified by ID.                                      | Path: id (Budget ID), Body: Budget details      | Yes         |
+| Budgets API         | `/api/budgets/{id}`      | DELETE | Deletes a budget record identified by ID.                                                | Path: id (Budget ID)                            | Yes         |
+| Categories API      | `/api/categories`        | GET    | Retrieves a paginated list of categories.                                                | Optional: page, size, sort                      | Yes         |
+| Categories API      | `/api/categories`        | POST   | Creates a new category record.                                                           | Body: Category details                          | Yes         |
+| Categories API      | `/api/categories/{id}`   | GET    | Retrieves a specific category by ID.                                                     | Path: id (Category ID)                          | Yes         |
+| Categories API      | `/api/categories/{id}`   | PUT    | Updates an existing category record identified by ID.                                    | Path: id (Category ID), Body: Category details  | Yes         |
+| Categories API      | `/api/categories/{id}`   | DELETE | Deletes a category record identified by ID.                                              | Path: id (Category ID)                          | Yes         |
+| Users API           | `/api/users`             | GET    | Retrieves a paginated list of users.                                                     | Optional: page, size, sort                      | Yes         |
+| Users API           | `/api/users`             | POST   | Creates a new user record.                                                               | Body: User details                              | Yes         |
+| Users API           | `/api/users/{id}`        | GET    | Retrieves a specific user by ID.                                                         | Path: id (User ID)                              | Yes         |
+| Users API           | `/api/users/{id}`        | PUT    | Updates an existing user record identified by ID.                                        | Path: id (User ID), Body: User details          | Yes         |
+| Users API           | `/api/users/{id}`        | DELETE | Deletes a user record identified by ID.                                                  | Path: id (User ID)                              | Yes         |
+| Transactions API    | `/api/transactions`      | GET    | Retrieves a paginated list of transactions.                                              | Optional: page, size, sort                      | Yes         |
+| Transactions API    | `/api/transactions`      | POST   | Creates a new transaction record.                                                        | Body: Transaction details                       | Yes         |
+| Transactions API    | `/api/transactions/{id}` | GET    | Retrieves a specific transaction by ID.                                                  | Path: id (Transaction ID)                       | Yes         |
+| Transactions API    | `/api/transactions/{id}` | PUT    | Updates an existing transaction record identified by ID.                                 | Path: id (Transaction ID), Body: Transaction details | Yes    |
+| Transactions API    | `/api/transactions/{id}` | DELETE | Deletes a transaction record identified by ID.                                           | Path: id (Transaction ID)                       | Yes         |
+
 
 
 ### API Authentication
