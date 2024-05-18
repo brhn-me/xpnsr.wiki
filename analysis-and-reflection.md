@@ -109,11 +109,18 @@ Discuss in this section the things that you would have done differently if you s
 
 </details>
 
----
 
+#### Reading Course Material in Detail
 
-:pencil2: *Write here your text*
----
+One of the biggest changes I would make is to read the course material more thoroughly from the beginning. The course material was incredibly detailed, covering everything from the basics of web development to advanced topics. Unfortunately, I didn't take full advantage of this resource. If I had spent more time reading and understanding the material, I would have had a stronger foundation and could have avoided some of the struggles I faced during the project.
+
+#### Understanding and Utilizing Platforms Better
+
+The university uses various platforms such as Lovelace, Discord and Moodle. Initially, I found it challenging to navigate between these platforms, which led to missing out on some important information. If I were to start the project again, I would take the time to familiarize myself better with these platforms. This would ensure that I don't miss any important updates or resources provided by the course instructors.
+
+#### Leveraging Detailed Exercise Tutorials
+
+The exercise tutorials provided during the course were extremely detailed and guided us step-by-step through various tasks.  I think that I didn't fully utilize these tutorials to their full potential. I should have paid closer attention to these exercises, as they are designed to build essential skills. 
 
 
 
