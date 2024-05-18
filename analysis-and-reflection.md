@@ -70,7 +70,29 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: *Write here your text*
+**Extending the Security Model:**
+
+We have a plan to implement a powerful user authentication system in order to improve security. Although user authentication isn't implemented yet, it's a useful important feature to make sure that only authorized users can view and edit their personal financial information. We'll load user details from our database using a UserDetailsService. The password encoder will be used in combination with this service to safely validate user credentials.
+
+**Form Login or JWT Authentication:**
+
+We're thinking about using JWT (JSON Web Token) authentication or form login for user login. Our online application, which will allow users to log in using a conventional login form is better suited for our application. But, our RESTful API works perfectly with JWT authentication as well. For mobile and web apps that need to securely communicate with the server without preserving session states, it offers a stateless, token-based method of access control that is perfect.
+
+**Role-Based Access Control (RBAC):**
+
+Role-based access control (RBAC) implementation comes next after user authentication is set up. This would enable us to give users various roles, such admin, user, or visitor. By using RBAC, we can limit access to specific API endpoints according to the role of the user, improving security and ensuring that users are only using the features they are permitted to use.
+
+**User Credentials:**
+
+API users need to have active user credentials (password and username or a token) in order to access user-specific endpoints under the new authentication system. This ensures their data management and access to just authorized individuals.
+
+**Enhanced Reporting and Analytics:**
+
+Currently, our reporting features provide basic insights into spending habits. We can improve this by introducing more advanced analytics such as providing consumers the option to generate personalized reports according to particular parameters, including expenditure trends, categories, or timeframes.
+
+**Integration with Banking APIs:**
+
+We may connect with banking APIs to make spending tracking even more efficient. Due to this, users can have XPNSR automatically import transactions from their bank accounts. This helps maintain the accuracy of the financial data and minimizes manual entry.
 
 ---
 
