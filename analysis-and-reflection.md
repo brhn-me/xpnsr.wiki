@@ -157,10 +157,10 @@ Make sincere comments about the course. How this course could be improved? What 
 
 </details>
 
----
 
-:pencil2: *Write here your text*
----
+One of the major challenges I faced during the course was navigating between different platforms such as Lovelace, Discord, and Outlook. This often led to missing important information. It would be beneficial to have a centralized section within Lovelace that shows all messages and updates. Simplifying the platform navigation would make it easier for students to stay informed and organized. Having to check multiple platforms for updates and communication can be overwhelming. A single, communication channel would greatly enhance the effectiveness of course interactions.
+
+Other than that, I think the course is very well designed and there is not so much need to change the course material etc. The exercises and the project work is really good in terms of helping students to work in teams and build the project. Exercises also help to increase the skill level and use those skills in the Project.
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
