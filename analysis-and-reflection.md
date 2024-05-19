@@ -164,6 +164,8 @@ It was also quite difficult to access specific details, including the assessmen
 
 Other than that, I think the course is very well designed and there is not so much need to change the course material etc. The exercises and the project work is really good in terms of helping students to work in teams and build the project. Exercises also help to increase the skill level and use those skills in the Project.
 
+Getting input from instructors was very helpful. Giving and receiving feedback on a regular basis improves learning and progress. Keeping this engaging and encouraging environment is important for students' development and need to be given importance.
+
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
