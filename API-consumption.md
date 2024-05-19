@@ -154,8 +154,8 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
+![9a1c703b-fc4a-4461-9179-8cffb1ecbdb1](https://github.com/brhn-me/xpnsr/assets/65423671/5ed667bf-5efc-4ee6-8a39-6ff60d7834b0)
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
 
 ---
 
