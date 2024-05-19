@@ -44,12 +44,9 @@ Using many technologies together was one of the most important things I learned.
 Because of the diversity of specializations on our team, it was a fantastic learning experience. I had more experience with front end development, while my teammate had more knowledge with backend systems. Together, we developed into more diverse developers and learnt a great deal from one another.
 
 #### Feedback on Course Instruction
+This course was very good in terms of course materials and developing skill set on web api development. The course exercises were carefully planned for making sure we learn a great deal about the api related skill sets. Specially hypermedia was a thing that I did not had to work with in my previous works but with this course I was able to learn about them.
 
-The course material was very beneficial. The clear guidelines and comprehensive instructions provided for every delivery were excellent. It ensured we were fulfilling all the requirements and helped us in to track the progress on course. This systematic approach was helpful while handling the project's most complex sections.
-
-The four exercises that we completed for the course were very helpful as well to learn new technologies. Starting with fundamental web programming, it progressed to more complex topics like using Flask to create REST APIs and developing Hypermedia Clients. It covered a wide range of relevant topics. The manner in which these tasks were structured and designed upon one another made it simpler to comprehend and use the ideas in our project.
-
-The significance of comprehensive documentation was among the most important lessons that I learned. Although I didn't give documentation much thought at first, working on XPNSR made me realize how important it is. Clear documentation helped us organize the next stages more efficiently and made our thoughts straightforward. It also made it easier for us to organize our work within the team.
+They documentation provided were very detailed and was complete to learn the required skills. However all the texts appeared exercises were sometimes very long and made it hard to concentrate. They can be broken into more sections or the part that has been provided for only learning can be moved to a separate page with appropriate link provided before the exercise. Also we found it hard to find the assesment criteria for first few deliverables. Probably a larger font or better contrasting color or even a headline can be provided so that it is easy to discover the link.
 
 # Analysis and reflection
 
@@ -72,27 +69,17 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 **Extending the Security Model:**
 
-We have a plan to implement a powerful user authentication system in order to improve security. Although user authentication isn't implemented yet, it's a useful important feature to make sure that only authorized users can view and edit their personal financial information. We'll load user details from our database using a UserDetailsService. The password encoder will be used in combination with this service to safely validate user credentials.
+We have a plan to implement a user authentication system. Although user authentication isn't implemented yet, it's a useful important feature to make sure that only authorized users can view and edit their personal financial information. For now we had to hard code the user in many places to meet the task requirement. But we can complete the implementation with JWT authentication while preserving the stateless api nature.
 
-**Form Login or JWT Authentication:**
 
-We're thinking about using JWT (JSON Web Token) authentication or form login for user login. Our online application, which will allow users to log in using a conventional login form is better suited for our application. But, our RESTful API works perfectly with JWT authentication as well. For mobile and web apps that need to securely communicate with the server without preserving session states, it offers a stateless, token-based method of access control that is perfect.
+**User Roles:**
 
-**Role-Based Access Control (RBAC):**
+User roles can be used after user authentication. This would enable users various roles, such admin, user, report generator. With role controls we can control access to specific API endpoints according to the role of the user.
 
-Role-based access control (RBAC) implementation comes next after user authentication is set up. This would enable us to give users various roles, such admin, user, or visitor. By using RBAC, we can limit access to specific API endpoints according to the role of the user, improving security and ensuring that users are only using the features they are permitted to use.
-
-**User Credentials:**
-
-API users need to have active user credentials (password and username or a token) in order to access user-specific endpoints under the new authentication system. This ensures their data management and access to just authorized individuals.
 
 **Enhanced Reporting and Analytics:**
 
-Currently, our reporting features provide basic insights into spending habits. We can improve this by introducing more advanced analytics such as providing consumers the option to generate personalized reports according to particular parameters, including expenditure trends, categories, or timeframes.
-
-**Integration with Banking APIs:**
-
-We may connect with banking APIs to make spending tracking even more efficient. Due to this, users can have XPNSR automatically import transactions from their bank accounts. This helps maintain the accuracy of the financial data and minimizes manual entry.
+Once we have more data we can add more data analytics reporting apis to the system. Which can be used with frontend to make more charts and trends.
 
 ---
 
