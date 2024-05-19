@@ -175,8 +175,8 @@ Getting input from instructors was very helpful. Giving and receiving feedback 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Reflect about own learning|Mubashar|  45 Mint| 
-|Feedback on course instruction| Burhan|45 Mint | 
-|Future Work|KHM Burhan|| 
-|||| 
-|||| 
+|Reflect about own learning| Mubashar Ali |  45 Mint | 
+|Feedback on course instruction | K H M Burhan Uddin |45 Mint | 
+|Future Work | K H M Burhan Uddin| 45 Mint |
+|Lessons learnt| Mubashar Ali| 45 Mint | 
+|Comments about the course | K H M Burhan Uddin | 45 Mint | 
