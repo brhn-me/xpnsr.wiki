@@ -139,7 +139,13 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+Our project's user authentication feature was one of the main problems we had to tackle. Our documentation was initially in line with the inclusion of user authentication in our project. But we found out that user authentication was not required and only the API was needed after a meeting for one of the deliverables.
+
+This required us to remove the authentication feature completely, which was a major task. In order to reflect these modifications, we had to go back and remove the authentication code from all of our documentation. This slowed down our progress and required a lot of time.
+
+The main reason for this problem was that we couldn't easily find the assessment criteria. We proceeded based on our assumptions and only got the correct instructions during the meeting. This confusion could have been avoided if the assessment criteria were clearer and more accessible.
+
+Apart from this major problem, we encountered the typical challenges of any project, like debugging code, integrating various components, and making sure everything functions as it should. However, we improved and modified our project in response to the input we got. We were able to improve our project over time with the support of the feedback.
 
 ---
 
