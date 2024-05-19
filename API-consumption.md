@@ -176,7 +176,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+![WhatsApp Image 2024-05-16 at 22 02 21](https://github.com/brhn-me/xpnsr/assets/65423671/7dc90bd8-d3cb-4f39-aa5a-418feef9500e)
 
 ---
 
