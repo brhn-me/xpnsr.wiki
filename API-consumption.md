@@ -195,8 +195,9 @@ Draw the screen workflow of your client (which are the possible screens that you
 </details>
 
 ---
+![Näyttökuva 2024-05-19 181314](https://github.com/brhn-me/xpnsr/assets/65423671/a021a80b-f7a1-4891-b043-6ac8b597d5e6)
 
-:pencil2: *Add your diagrams here*
+
 
 ## Client implementation
 
