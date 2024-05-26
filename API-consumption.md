@@ -156,7 +156,52 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ![9a1c703b-fc4a-4461-9179-8cffb1ecbdb1](https://github.com/brhn-me/xpnsr/assets/65423671/5ed667bf-5efc-4ee6-8a39-6ff60d7834b0)
 
+**Use Cases:**
 
+1.  **Register User**
+    
+    -   **Functionality**: Allows a new user to register and create an account on the XPNSR platform.
+    -   **API Resource**:
+        -   **POST** `/api/users/`: This endpoint is used to create a new user account in the system.
+2.  **Manage User Details**
+    
+    -   **Functionality**: Enables users to retrieve, update, or delete their account details.
+    -   **API Resources**:
+        -   **GET** `/api/users/{id}`: Fetches the details of a specific user based on their unique identifier.
+        -   **PUT** `/api/users/{id}`: Updates the account details for a specific user.
+        -   **DELETE** `/api/users/{id}`: Removes a user's account from the system permanently.
+3.  **Record Transactions**
+    
+    -   **Functionality**: Users can add new transactions or modify and delete existing transactions.
+    -   **API Resources**:
+        -   **POST** `/api/transactions/`: Creates a new financial transaction record.
+        -   **PUT** `/api/transactions/{id}`: Updates an existing transaction.
+        -   **DELETE** `/api/transactions/{id}`: Deletes a transaction record.
+        -   **GET** `/api/transactions/?page=X&size=Y`: Retrieves a paginated list of transactions.
+4.  **Manage Budgets**
+    
+    -   **Functionality**: Users can set up new budgets, adjust existing ones, view budget history, and delete budgets.
+    -   **API Resources**:
+        -   **POST** `/api/budgets/`: Adds a new budget.
+        -   **PUT** `/api/budgets/{id}`: Modifies details of an existing budget.
+        -   **DELETE** `/api/budgets/{id}`: Deletes a specific budget.
+        -   **GET** `/api/budgets/?page=X&size=Y`: Fetches a paginated list of all budgets.
+5.  **Manage Bills**
+    
+    -   **Functionality**: Allows users to manage their bills by creating, updating, viewing, and deleting bill records.
+    -   **API Resources**:
+        -   **POST** `/api/bills/`: Creates a new bill.
+        -   **PUT** `/api/bills/{id}`: Updates an existing bill.
+        -   **DELETE** `/api/bills/{id}`: Removes a bill from the system.
+        -   **GET** `/api/bills/?page=X&size=Y`: Retrieves a paginated list of bills.
+6.  **Categorize Transactions**
+    
+    -   **Functionality**: Users can categorize their financial transactions to enhance tracking and reporting.
+    -   **API Resources**:
+        -   **POST** `/api/categories/`: Introduces a new category into the system.
+        -   **PUT** `/api/categories/{id}`: Updates the details of an existing category.
+        -   **DELETE** `/api/categories/{id}`: Deletes a specific category.
+        -   **GET** `/api/categories/?page=X&size=Y`: Displays a paginated list of all transaction categories.
 ---
 
 
