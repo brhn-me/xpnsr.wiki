@@ -402,8 +402,9 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Client application|Mubashar Ali|2 Days| 
+|Functional requirements|K H M Burhan Uddin|1.5 Days| 
+|GUI layout|K H M Burhan Uddin| 1 Day | 
+|Screen workflow|K H M Burhan Uddin| 1 Day | 
+|Client implementation|Mubashar Ali | 2 Days| 
+|Auxiliary Service |Mubashar Ali | 2 Days| 
