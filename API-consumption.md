@@ -314,7 +314,9 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+
+![picture](https://github.com/brhn-me/xpnsr/assets/65423671/3d739db6-8ac6-4a1e-a5ce-7830bff52506)
+
 
 ---
 ## Auxiliary service implementation
