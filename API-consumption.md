@@ -254,7 +254,47 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+The Auxiliary CSV and Excel Export service is designed to generate detailed reports from the XPNSR application data. This service facilitates the extraction and transformation of financial data (bills, transactions, and budgets) into structured CSV and Excel formats. The goal is to provide users with a powerful tool for data analysis and record-keeping outside the application.
+
+### Goals of the Service
+
+-   **Data Exportation**: Allows users to download their financial data in universally readable formats (CSV and Excel), which can be used for further analysis, sharing, or backup.
+-   **Performance Optimization**: Offloads the resource-intensive task of data conversion and file generation from the main API, ensuring that the performance of the primary application remains unaffected by these operations.
+-   **Enhanced Usability**: Simplifies the user experience by providing a direct method to obtain comprehensive reports without needing manual data compilation.
+
+### Interaction with API and Client
+
+The service interacts with the main XPNSR API and the client as follows:
+
+-   **Data Retrieval**: The service queries the XPNSR database using SQL joins to collect and consolidate data from various tables (users, bills, budgets, categories, and transactions).
+ 
+-  **Data Processing**: Utilizes the `json2csv` library to convert JSON data into CSV format and the `excel4node` library for Excel file creation.
+
+-   **File Management**: Handles the creation and temporary storage of the generated files on the server, followed by their transfer to the client.
+
+-   **Client Integration**: Users can trigger report generation directly from the client interface via specific endpoints (`/generate/report/bills`, `/generate/report/budgets`, `/generate/report/transactions`). The server responds by providing the file for download and then deletes the temporary file to conserve resources.
+
+### Justification for the Auxiliary Service
+
+Using the main API server to handle data export tasks directly could lead to several issues:
+
+-   **Performance Impact**: Generating large reports can be computationally expensive, potentially slowing down the server and affecting the response time for other users.
+
+-   **Resource Utilization**: High memory usage and increased I/O operations could interfere with the core functionalities of the XPNSR application, such as transaction processing and real-time data updates.
+
+-   **Scalability Concerns**: As user numbers grow, the strain on the server from concurrent report generation requests could lead to scalability challenges.
+
+The auxiliary service mitigates these risks by isolating the heavy lifting associated with report generation. This separation ensures that the main application maintains high availability and performance, even during intensive data export operations.
+
+### Implementation Details
+
+Located in the `Aux-CSV-Export` folder, the service is built on Node.js using the Express framework for easy routing and middleware support. It uses the `mysql2` library for database interactions and the `fs` (File System) module to handle file operations.
+
+### Running the Auxiliary Service
+
+To run the service, ensure you are in the `Aux-CSV-Export` directory and execute:
+
+`npm start`
 
 ---
 
