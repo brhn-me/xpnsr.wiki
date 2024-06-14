@@ -99,11 +99,11 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 | Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
 |--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | Optional Query Parameters: page(int), size(int), sort(String, ASC|DESC)              | Yes         |
+| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | Optional Query Parameters: page(int), size(int), sort(String, VALUE: ASC OR DESC)              | Yes         |
 | POST   | `/api/bills`             | Creates a new bill record.                            | Body: BillDTO(JSON)                      | Yes         |
 | GET    | `/api/bills/{id}`        | Retrieves a specific bill by ID.                      | Path Variable: id (int)                      | Yes         |
-| PUT    | `/api/bills/{id}`        | Updates an existing bill record identified by ID.     | Path: id (int), Body: BillDTO(JSON)  | Yes         |
-| DELETE | `/api/bills/{id}`        | Deletes a bill record identified by ID.               | Path: id (int)                      | Yes         |
+| PUT    | `/api/bills/{id}`        | Updates an existing bill record identified by ID.     | Path Variable: id (int), Body: BillDTO(JSON)  | Yes         |
+| DELETE | `/api/bills/{id}`        | Deletes a bill record identified by ID.               | Path Variable: id (int)                      | Yes         |
 
 **Sample BillDTO(JSON)**
 ```JSON
