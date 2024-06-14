@@ -426,7 +426,53 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+
+Our API is designed to conform to REST principles to ensure that it is easy to use, scalable, and maintainable. 
+
+### Addressability
+Every resource in our API is accessible via a unique URI. This allows clients to interact with each resource directly using standard HTTP methods.
+
+**Examples:**
+- **Bills**: The `Bill` resource can be accessed via `/api/bills` for a collection of bills or `/api/bills/{id}` for a specific bill.
+  - `GET /api/bills`: Retrieves a paginated list of bills.
+  - `POST /api/bills`: Creates a new bill record.
+  - `GET /api/bills/{id}`: Retrieves a specific bill by ID.
+  - `PUT /api/bills/{id}`: Updates an existing bill record identified by ID.
+  - `DELETE /api/bills/{id}`: Deletes a bill record identified by ID.
+  
+Each URI uniquely identifies a resource, ensuring clear addressability within the API.
+
+### Uniform Interface
+Our API adheres to uniform interface principle by using standard HTTP methods (GET, POST, PUT, DELETE) for all resource interactions. 
+
+**Examples:**
+- **HTTP GET**: Retrieves data from the server.
+  - `GET /api/bills`: Fetches a list of bills.
+  - `GET /api/users/{id}`: Fetches details of a specific user.
+- **HTTP POST**: Creates a new resource.
+  - `POST /api/budgets`: Creates a new budget record.
+  - `POST /api/transactions`: Creates a new transaction record.
+- **HTTP PUT**: Updates an existing resource.
+  - `PUT /api/categories/{id}`: Updates details of an existing category.
+  - `PUT /api/bills/{id}`: Updates an existing bill record.
+- **HTTP DELETE**: Deletes a resource.
+  - `DELETE /api/users/{id}`: Deletes a user record.
+  - `DELETE /api/transactions/{id}`: Deletes a transaction record.
+
+
+### Statelessness
+Our API adheres to the statelessness principle, meaning that the server does not store any session state between requests. Instead, we use an API key authorization mechanism to identify the user or client of the API. Each HTTP request includes an authentication key in the header, which identifies the client. Along with this key, request query string parameters, path variables, and request bodies are used to transfer all necessary information for the server to understand and process each request.
+
+By ensuring that each request is self-contained and includes all required data, the server does not need to retain any information about previous requests. This approach enhances scalability and reliability, as the server can handle each request independently, without relying on any stored session data.
+
+**Examples:**
+- **Authentication**: Each request must include an API key in the header to authenticate the client.
+ `XPNSR-API-KEY: CLIENT_API_KEY`
+- **Self-Contained Requests**: Each API request includes all necessary data, such as authentication tokens and parameters.
+  - When a client requests to retrieve a specific bill using `GET /api/bills/{id}`, the request must include the necessary authentication token and the bill ID.
+- **No Server-Side Session State**: The server does not retain any session state between requests. Each request is processed independently.
+  - `POST /api/bills` with a request body containing bill details will create a new bill without relying on any previous interactions.
+
 
 ---
 
