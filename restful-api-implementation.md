@@ -99,20 +99,21 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 | Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
 |--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | Optional Query Parameters: page(int), size(int), sort(String, VALUE: ASC OR DESC)              | Yes         |
-| POST   | `/api/bills`             | Creates a new bill record.                            | Body: BillDTO(JSON)                      | Yes         |
-| GET    | `/api/bills/{id}`        | Retrieves a specific bill by ID.                      | Path Variable: id (int)                      | Yes         |
-| PUT    | `/api/bills/{id}`        | Updates an existing bill record identified by ID.     | Path Variable: id (int), Body: BillDTO(JSON)  | Yes         |
-| DELETE | `/api/bills/{id}`        | Deletes a bill record identified by ID.               | Path Variable: id (int)                      | Yes         |
+| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | **Optional Query Parameters:** <br> - `page` (int): Page number to retrieve <br> - `size` (int): Number of records per page <br> - `sort` (String): Sort order (VALUE: ASC OR DESC) | Yes         |
+| POST   | `/api/bills`             | Creates a new bill record.                            | **Body:** <br> - `BillDTO` (JSON): Details of the bill to create | Yes         |
+| GET    | `/api/bills/{id}`        | Retrieves a specific bill by ID.                      | **Path Variable:** <br> - `id` (int): ID of the bill to retrieve | Yes         |
+| PUT    | `/api/bills/{id}`        | Updates an existing bill record identified by ID.     | **Path Variable:** <br> - `id` (int): ID of the bill to update <br> **Body:** <br> - `BillDTO` (JSON): Updated details of the bill | Yes         |
+| DELETE | `/api/bills/{id}`        | Deletes a bill record identified by ID.               | **Path Variable:** <br> - `id` (int): ID of the bill to delete | Yes         |
 
-**Sample BillDTO(JSON)**
-```JSON
+**Sample BillDTO (JSON)**
+```json
 {
   "tenure": 12,
   "amount": 1500.00,
   "categoryId": "salary"
 }
 ```
+
 
 ### Budgets API
 **Resource Class: BudgetApi**
