@@ -93,13 +93,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-
 ### Bills API
 **Resource Class: BillApi**
 
 | Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
 |--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | **Optional Query Parameters:** <br> - `page` (int): Page number to retrieve <br> - `size` (int): Number of records per page <br> - `sort` (String): Sort order (Value: ASC OR DESC) | Yes         |
+| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | **Optional Query Parameters:** <br> - `page` (int): Page number to retrieve <br> - `size` (int): Number of records per page <br> - `sort` (String): Sort order, (Value:`ASC` OR `DESC`) | Yes         |
 | POST   | `/api/bills`             | Creates a new bill record.                            | **Body:** <br> - `BillDTO` (JSON): Details of the bill to create | Yes         |
 | GET    | `/api/bills/{id}`        | Retrieves a specific bill by ID.                      | **Path Variable:** <br> - `id` (int): ID of the bill to retrieve | Yes         |
 | PUT    | `/api/bills/{id}`        | Updates an existing bill record identified by ID.     | **Path Variable:** <br> - `id` (int): ID of the bill to update <br> **Body:** <br> - `BillDTO` (JSON): Updated details of the bill | Yes         |
@@ -114,50 +113,100 @@ A list of all resourcess. Each resource should include its URL, a short descript
 }
 ```
 
-
 ### Budgets API
 **Resource Class: BudgetApi**
 
-| Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
-|--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/budgets`           | Retrieves a paginated list of budgets.                | Optional: page, size, sort              | Yes         |
-| POST   | `/api/budgets`           | Creates a new budget record.                          | Body: Budget details                    | Yes         |
-| GET    | `/api/budgets/{id}`      | Retrieves a specific budget by ID.                    | Path: id (Budget ID)                    | Yes         |
-| PUT    | `/api/budgets/{id}`      | Updates an existing budget record identified by ID.   | Path: id (Budget ID), Body: Budget details | Yes      |
-| DELETE | `/api/budgets/{id}`      | Deletes a budget record identified by ID.             | Path: id (Budget ID)                    | Yes         |
+| Method | Resource URL              | Description                                           | Parameter Description                   | Implemented |
+|--------|---------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
+| GET    | `/api/budgets`            | Retrieves a paginated list of budgets.                | **Optional Query Parameters:** <br> - `page` (int): Page number to retrieve <br> - `size` (int): Number of records per page <br> - `sort` (String): Sort order (Value: `ASC` OR `DESC`) | Yes         |
+| POST   | `/api/budgets`            | Creates a new budget record.                          | **Body:** <br> - `BudgetDTO` (JSON): Details of the budget to create | Yes         |
+| GET    | `/api/budgets/{id}`       | Retrieves a specific budget by ID.                    | **Path Variable:** <br> - `id` (int): ID of the budget to retrieve | Yes         |
+| PUT    | `/api/budgets/{id}`       | Updates an existing budget record identified by ID.   | **Path Variable:** <br> - `id` (int): ID of the budget to update <br> **Body:** <br> - `BudgetDTO` (JSON): Updated details of the budget | Yes         |
+| DELETE | `/api/budgets/{id}`       | Deletes a budget record identified by ID.             | **Path Variable:** <br> - `id` (int): ID of the budget to delete | Yes         |
+
+**Sample BudgetDTO (JSON)**
+```json
+{
+  "title": "Monthly Budget",
+  "description": "Budget for the month of June",
+  "amount": 5000.00,
+  "currency": "USD",
+  "categoryId": "groceries",
+  "userId": 1
+}
+```
 
 ### Categories API
 **Resource Class: CategoryApi**
 
-| Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
-|--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/categories`        | Retrieves a paginated list of categories.             | Optional: page, size, sort              | Yes         |
-| POST   | `/api/categories`        | Creates a new category record.                        | Body: Category details                  | Yes         |
-| GET    | `/api/categories/{id}`   | Retrieves a specific category by ID.                  | Path: id (Category ID)                  | Yes         |
-| PUT    | `/api/categories/{id}`   | Updates an existing category record identified by ID. | Path: id (Category ID), Body: Category details | Yes |
-| DELETE | `/api/categories/{id}`   | Deletes a category record identified by ID.           | Path: id (Category ID)                  | Yes         |
+| Method | Resource URL                 | Description                                           | Parameter Description                   | Implemented |
+|--------|------------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
+| GET    | `/api/categories`            | Retrieves a paginated list of categories.             | **Optional Query Parameters:** <br> - `page` (int): Page number to retrieve <br> - `size` (int): Number of records per page <br> - `sort` (String): Sort order (Value: `ASC` OR `DESC`) | Yes         |
+| POST   | `/api/categories`            | Creates a new category record.                        | **Body:** <br> - `CategoryDTO` (JSON): Details of the category to create | Yes         |
+| GET    | `/api/categories/{id}`       | Retrieves a specific category by ID.                  | **Path Variable:** <br> - `id` (String): ID of the category to retrieve | Yes         |
+| PUT    | `/api/categories/{id}`       | Updates an existing category record identified by ID. | **Path Variable:** <br> - `id` (String): ID of the category to update <br> **Body:** <br> - `CategoryDTO` (JSON): Updated details of the category | Yes         |
+| DELETE | `/api/categories/{id}`       | Deletes a category record identified by ID.           | **Path Variable:** <br> - `id` (String): ID of the category to delete | Yes         |
+
+**Sample CategoryDTO (JSON)**
+```json
+{
+  "name": "Gas",
+  "type": "EXPENSE",
+  "icon": "gas-icon",
+  "description": "Monthly gas bills",
+  "parentId": "utility"
+}
+```
 
 ### Users API
 **Resource Class: UserApi**
 
-| Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
-|--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/users`             | Retrieves a paginated list of users.                  | Optional: page, size, sort              | Yes         |
-| POST   | `/api/users`             | Creates a new user record.                            | Body: User details                      | Yes         |
-| GET    | `/api/users/{id}`        | Retrieves a specific user by ID.                      | Path: id (User ID)                      | Yes         |
-| PUT    | `/api/users/{id}`        | Updates an existing user record identified by ID.     | Path: id (User ID), Body: User details  | Yes         |
-| DELETE | `/api/users/{id}`        | Deletes a user record identified by ID.               | Path: id (User ID)                      | Yes         |
+| Method | Resource URL           | Description                                           | Parameter Description                   | Implemented |
+|--------|------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
+| GET    | `/api/users`           | Retrieves a paginated list of users.                  | **Optional Query Parameters:** <br> - `page` (int): Page number to retrieve <br> - `size` (int): Number of records per page <br> - `sort` (String): Sort order (Value: `ASC` OR `DESC`) | Yes         |
+| POST   | `/api/users`           | Creates a new user record.                            | **Body:** <br> - `UserDTO` (JSON): Details of the user to create | Yes         |
+| GET    | `/api/users/{id}`      | Retrieves a specific user by ID.                      | **Path Variable:** <br> - `id` (int): ID of the user to retrieve | Yes         |
+| PUT    | `/api/users/{id}`      | Updates an existing user record identified by ID.     | **Path Variable:** <br> - `id` (int): ID of the user to update <br> **Body:** <br> - `UserDTO` (JSON): Updated details of the user | Yes         |
+| DELETE | `/api/users/{id}`      | Deletes a user record identified by ID.               | **Path Variable:** <br> - `id` (int): ID of the user to delete | Yes         |
+
+**Sample UserDTO (JSON)**
+```json
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "activated": true
+}
+```
 
 ### Transactions API
 **Resource Class: TransactionApi**
 
-| Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
-|--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/transactions`      | Retrieves a paginated list of transactions.           | Optional: page, size, sort              | Yes         |
-| POST   | `/api/transactions`      | Creates a new transaction record.                     | Body: Transaction details               | Yes         |
-| GET    | `/api/transactions/{id}` | Retrieves a specific transaction by ID.               | Path: id (Transaction ID)               | Yes         |
-| PUT    | `/api/transactions/{id}` | Updates an existing transaction record identified by ID. | Path: id (Transaction ID), Body: Transaction details | Yes |
-| DELETE | `/api/transactions/{id}` | Deletes a transaction record identified by ID.        | Path: id (Transaction ID)               | Yes         |
+| Method | Resource URL                    | Description                                           | Parameter Description                   | Implemented |
+|--------|---------------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
+| GET    | `/api/transactions`             | Retrieves a paginated list of transactions.           | **Optional Query Parameters:** <br> - `page` (int): Page number to retrieve <br> - `size` (int): Number of records per page <br> - `sort` (String): Sort order (Value: `ASC` OR `DESC`) | Yes         |
+| POST   | `/api/transactions`             | Creates a new transaction record.                     | **Body:** <br> - `TransactionDTO` (JSON): Details of the transaction to create | Yes         |
+| GET    | `/api/transactions/{id}`        | Retrieves a specific transaction by ID.               | **Path Variable:** <br> - `id` (int): ID of the transaction to retrieve | Yes         |
+| PUT    | `/api/transactions/{id}`        | Updates an existing transaction record identified by ID. | **Path Variable:** <br> - `id` (int): ID of the transaction to update <br> **Body:** <br> - `TransactionDTO` (JSON): Updated details of the transaction | Yes         |
+| DELETE | `/api/transactions/{id}`        | Deletes a transaction record identified by ID.        | **Path Variable:** <br> - `id` (int): ID of the transaction to delete | Yes         |
+
+**Sample TransactionDTO (JSON)**
+```json
+{
+  "date": "2024-06-14T00:00:00.000Z",
+  "type": "EXPENSE",
+  "amount": 200.00,
+  "due": 0.00,
+  "title": "Vegetable Shopping",
+  "currency": "USD",
+  "city": "New York",
+  "country": "USA",
+  "description": "Weekly groceries",
+  "tags": "grocery, food",
+  "primaryCategoryId": "groceries",
+  "secondaryCategoryId": "vegetables"
+}
+```
 
 
 
