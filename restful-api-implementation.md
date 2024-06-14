@@ -488,6 +488,26 @@ This section lists the additional features that will be graded as part of the AP
 
 </details>
 
+Certainly! Here's a concise documentation section for code quality checks using PMD:
+
+## Code Quality Check with PMD
+
+PMD is a static code analysis tool that identifies common programming flaws such as unused variables, empty catch blocks, and unnecessary object creation.
+
+### Running PMD
+
+To check code quality using PMD, run the following commands:
+
+```sh
+./gradlew pmdMain pmdTest
+```
+
+### Viewing Reports
+
+After running the commands, PMD generates reports in the `build/reports/pmd` directory. Open the HTML report in your browser to review the identified issues.
+
+
+
 ### URL Converters
 
 <details>
