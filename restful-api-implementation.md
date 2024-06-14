@@ -99,11 +99,20 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 | Method | Resource URL             | Description                                           | Parameter Description                   | Implemented |
 |--------|--------------------------|-------------------------------------------------------|-----------------------------------------|-------------|
-| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | Optional: page, size, sort              | Yes         |
-| POST   | `/api/bills`             | Creates a new bill record.                            | Body: Bill details                      | Yes         |
-| GET    | `/api/bills/{id}`        | Retrieves a specific bill by ID.                      | Path: id (Bill ID)                      | Yes         |
-| PUT    | `/api/bills/{id}`        | Updates an existing bill record identified by ID.     | Path: id (Bill ID), Body: Bill details  | Yes         |
-| DELETE | `/api/bills/{id}`        | Deletes a bill record identified by ID.               | Path: id (Bill ID)                      | Yes         |
+| GET    | `/api/bills`             | Retrieves a paginated list of bills.                  | Optional Query Parameters: page(int), size(int), sort(String, "ASC|DESC")              | Yes         |
+| POST   | `/api/bills`             | Creates a new bill record.                            | Body: BillDTO(JSON)                      | Yes         |
+| GET    | `/api/bills/{id}`        | Retrieves a specific bill by ID.                      | Path Variable: id (int)                      | Yes         |
+| PUT    | `/api/bills/{id}`        | Updates an existing bill record identified by ID.     | Path: id (int), Body: BillDTO(JSON)  | Yes         |
+| DELETE | `/api/bills/{id}`        | Deletes a bill record identified by ID.               | Path: id (int)                      | Yes         |
+
+**Sample BillDTO(JSON)**
+```JSON
+{
+  "tenure": 12,
+  "amount": 1500.00,
+  "categoryId": "salary"
+}
+```
 
 ### Budgets API
 **Resource Class: BudgetApi**
