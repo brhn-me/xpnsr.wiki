@@ -97,18 +97,11 @@ Discuss in this section the things that you would have done differently if you s
 </details>
 
 
-#### Reading Course Material in Detail
+First, at the beginning of the Project, we had a clear idea but didn't discuss it in detail with the professor. This led to some mistakes and misunderstandings in our initial work. Next time, we would make sure to talk thoroughly with the professor right from the start. This would help us understand what is expected, avoid mistakes, and get useful advice.
 
-One of the biggest changes I would make is to read the course material more thoroughly from the beginning. The course material was incredibly detailed, covering everything from the basics of web development to advanced topics. Unfortunately, I didn't take full advantage of this resource. If I had spent more time reading and understanding the material, I would have had a stronger foundation and could have avoided some of the struggles I faced during the project.
+Second, we should have followed the assessment criteria more closely from the beginning. The criteria clearly outline what is expected, including specific requirements for documentation and functionality. By following these guidelines from the start, we could have avoided many problems and made sure our project met all the necessary standards.
 
-#### Understanding and Utilizing Platforms Better
-
-The university uses various platforms such as Lovelace, Discord and Moodle. Initially, I found it challenging to navigate between these platforms, which led to missing out on some important information. If I were to start the project again, I would take the time to familiarize myself better with these platforms. This would ensure that I don't miss any important updates or resources provided by the course instructors.
-
-#### Leveraging Detailed Exercise Tutorials
-
-The exercise tutorials provided during the course were extremely detailed and guided us step-by-step through various tasks.  I think that I didn't fully utilize these tutorials to their full potential. I should have paid closer attention to these exercises, as they are designed to build essential skills. 
-
+Another important change would be to focus on the essential parts of the project instead of trying to make it too big. Initially, we tried to add too many features. Instead, we should have concentrated on meeting the assessment criteria effectively. This would have resulted in a higher quality project that met the course's expectations.
 
 
 ## Comments about the project
