@@ -292,13 +292,14 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-The Auxiliary CSV and Excel Export service is designed to generate detailed reports from the XPNSR application data. This service facilitates the extraction and transformation of financial data (bills, transactions, and budgets) into structured CSV and Excel formats. The goal is to provide users with a powerful tool for data analysis and record-keeping outside the application.
+The auxiliary service in our project is a separate Node.js application designed to generate and export customizable CSV reports of various financial data, including bills, budgets, and transactions. This service interacts seamlessly with our main API and client application to allow users to download detailed reports, enhancing their ability to manage and analyze their expenses. By offloading these resource-intensive tasks from the main API server, we ensure the core application remains efficient and responsive.
 
-### Goals of the Service
+#### Goals of the Service
+-   **Simplifying Expense Management:** The primary goal is to help users manage their expenses more effectively by enabling them to download their financial data in CSV format. This allows for easier tracking, customization, and analysis of their budgets, bills, and transactions.
 
--   **Data Exportation**: Allows users to download their financial data in universally readable formats (CSV and Excel), which can be used for further analysis, sharing, or backup.
--   **Performance Optimization**: Offloads the resource-intensive task of data conversion and file generation from the main API, ensuring that the performance of the primary application remains unaffected by these operations.
--   **Enhanced Usability**: Simplifies the user experience by providing a direct method to obtain comprehensive reports without needing manual data compilation.
+-   **Facilitating Local Analysis:**  Although our application does not currently offer built-in data analysis tools, exporting data to CSV allows users to   perform their own analyses using software like Excel. This empowers users to explore trends, create visualizations, and derive insights from their data independently.### Justification for Implementing the Auxiliary Service Separately
+
+- **Data Ownership and Management:** By downloading the data locally give the users the sense of data ownership so they can have more control over their data.
 
 ### Interaction with API and Client
 
@@ -314,15 +315,9 @@ The service interacts with the main XPNSR API and the client as follows:
 
 ### Justification for the Auxiliary Service
 
-Using the main API server to handle data export tasks directly could lead to several issues:
-
--   **Performance Impact**: Generating large reports can be computationally expensive, potentially slowing down the server and affecting the response time for other users.
-
--   **Resource Utilization**: High memory usage and increased I/O operations could interfere with the core functionalities of the XPNSR application, such as transaction processing and real-time data updates.
-
--   **Scalability Concerns**: As user numbers grow, the strain on the server from concurrent report generation requests could lead to scalability challenges.
-
-The auxiliary service mitigates these risks by isolating the heavy lifting associated with report generation. This separation ensures that the main application maintains high availability and performance, even during intensive data export operations.
+ -   As our application grows, we might introduce new features like investment tracking. Managing the export of these new types of data will become complex if everything is bundled together. By keeping the export functionality separate, we can easily add new data categories and generate reports without disrupting the main API.
+ -   For instance, adding a new category for "investments" would simply involve updating the auxiliary service, leaving the main application unaffected. This modular approach ensures that any new reporting requirements can be implemented easily and efficiently, maintaining the system's overall stability and performance.
+ -   This separation also allows us to optimize the auxiliary service specifically for report generation tasks, ensuring faster and more efficient processing. Users can benefit from timely and accurate data exports, even as the volume and complexity of data increase.
 
 ### Implementation Details
 
