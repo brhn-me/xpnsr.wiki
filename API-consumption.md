@@ -60,51 +60,44 @@ You must provide a description of the application. You must clarify which are th
 
 ---
 
-
-
 # XPNSR Client Application Documentation
 
 ## Application Overview
 
-The XPNSR Client Application is a React-based front-end interface for the XPNSR financial management system. It provides users with a dynamic and responsive web interface to manage their finances effectively. The application facilitates interactions with a comprehensive backend API to handle operations related to budgets, transactions, bills, and financial categorization. This interface is designed to be user-friendly, allowing both technical and non-technical users to navigate and manage their financial data easily.
+Our application is designed to help users manage their expenses effortlessly. It gives users control over their budget and day-to-day spending, making financial management easier and more efficient. Whether you want to track daily expenses or create a complete budget in advance, this application offers the tools you need.
 
-## Goals of the Client Application
+**Goals of the Application:**
 
-The client application aims to:
+-   **Expense Management:** Users can easily track and manage their expenses.
+-   **Budget Control:** The app helps users maintain control over their budget, providing insights into spending habits.
+-   **Customizable Budgets:** Users can create and adjust budgets tailored to their specific needs and goals.
+-   **Downloadable Reports:** Users can download their financial data in .csv format for further analysis or record-keeping.
+-   **Category Customization:** Users can create categories that match their spending habits, priorities, and preferences, allowing for more detailed budgeting and tracking.
 
-- **User-Friendly Interface**: Deliver a straightforward and intuitive user interface that simplifies the complexities of financial management.
-- **Real-Time Data Interaction**: Provide capabilities for real-time interaction with financial data, enabling immediate reflection of any additions, updates, or deletions.
-- **Accessibility and Mobility**: Ensure that the application is accessible on various devices, supporting users on-the-go with mobile responsiveness.
-- **Seamless Integration with API**: Utilize the XPNSR API efficiently to fetch, display, and manage data, ensuring a seamless and cohesive experience.
+**Why Users Will Like This Application:**
 
-## Benefits of Using the XPNSR Client Application
+-   **Ease of Use:** The application features a simple, intuitive interface that doesn’t overwhelm users with complexity.
+-   **Customization:** Users can create categories specific to their spending habits, giving them more control over their budgeting.
+-   **More Control Over Features:** With the ability to manage transactions, budgets, bills, and categories, the application provides all the necessary tools in one place.
 
-Using the XPNSR Client Application provides several advantages:
+**Functionality Provided by the RESTful API:**
 
-- **Centralized Financial Management**: Users can manage all aspects of their financial life from a single platform — from tracking transactions to managing bills and setting budgets.
-- **Enhanced Productivity**: With features like quick add forms and real-time updates, users can manage their finances more efficiently, saving time for other important tasks.
-- **Improved Financial Decisions**: The application provides analytical tools that help users make informed decisions based on their financial data.
-- **Customizable Views**: Users can tailor the dashboard and reports to match their preferences, focusing on the information that matters most to them.
-
-## Using the Application
-
-Users interact with the XPNSR Client Application through various dynamic pages:
-
-- **Transactions Page**: Users can add, edit, or delete transactions, with changes reflected in real-time.
-- **Budgets Page**: This page allows users to set up and adjust budgets, track their progress, and view historical budget data.
-- **Bills Page**: Users can manage recurring bills, set reminders, and check off payments as they are completed.
-- **Categories Page**: This section helps users organize their transactions into categories for better tracking and reporting.
-
-
-## User Benefits
-
-Users of the XPNSR web application can enjoy several benefits:
-
-- **Ease of Use**: The intuitive user interface simplifies the management of financial data.
-- **Accessibility**: Users can access their financial data from anywhere, anytime.
-- **Real-time Updates**: Immediate updates on transactions and budgets help users stay informed about their financial status.
-- **Customization**: Ability to customize categories and budgets based on personal financial goals.
-
+1.  **Transactions Page:**
+    
+    -   Users can add, edit, or delete transactions.
+    -   Changes are reflected in real-time, ensuring up-to-date financial tracking.
+2.  **Budgets Page:**
+    
+    -   Allows users to set up and adjust budgets.
+    -   Users can track their progress and view historical budget data to analyze spending patterns.
+3.  **Bills Page:**
+    
+    -   Users can manage recurring bills.
+    -   Features include setting reminders and marking payments as completed.
+4.  **Categories Page:**
+    
+    -   Helps users organize their transactions into categories.
+    -   Improves tracking and reporting by categorizing expenses.
 ## XPNSR Client Application: Integration with React API
 
 The XPNSR Client Application leverages a Representational State Transfer (RESTful) API to empower users with comprehensive financial data management capabilities. This document outlines the interaction between the React application and each API endpoint.
