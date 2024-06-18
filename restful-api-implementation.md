@@ -490,7 +490,11 @@ This section lists the additional features that will be graded as part of the AP
 
 Certainly! Here's a concise documentation section for code quality checks using PMD:
 
-### Code Quality Check with PMD
+Certainly! Here is the updated documentation section that includes information about using both PMD and Checkstyle for code quality checks:
+
+### Code Quality Check with PMD and Checkstyle
+
+#### PMD
 
 PMD is a static code analysis tool that identifies common programming flaws such as unused variables, empty catch blocks, and unnecessary object creation.
 
@@ -500,7 +504,20 @@ To check code quality using PMD, run the following commands:
 ./gradlew pmdMain pmdTest
 ```
 
-After running the commands, PMD generates reports in the `build/reports/pmd` directory as HTML files. 
+After running the commands, PMD generates reports in the `build/reports/pmd` directory as HTML files.
+
+#### Checkstyle
+
+Checkstyle is a development tool to help programmers write Java code that adheres to a coding standard. It automates the process of checking Java code to ensure it meets a predefined coding style.
+
+To check code quality using Checkstyle, run the following commands:
+
+```sh
+./gradlew checkstyleMain checkstyleTest
+```
+
+After running the commands, Checkstyle generates reports in the `build/reports/checkstyle` directory as HTML files.
+
 
 
 
