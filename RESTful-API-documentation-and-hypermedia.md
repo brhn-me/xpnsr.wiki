@@ -168,6 +168,19 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
 
 ![Swagger UI](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/swagger-ui.png)
 
+# XPNSR API Documentation
+
+This documentation outlines the RESTful API developed using Spring Boot and Spring Data REST, designed to manage financial records including bills, budgets, transactions, and user accounts. The API adheres to the OpenAPI version 3 specification, enabling a standardized interface for interacting with the service. The API documentation is accessible in JSON format at the path `[server_url]/v3/api-docs/`. For ease of validation and testing, a Swagger UI interface is available at `[server_url]/swagger-ui.html`, providing a user-friendly way to explore and test the API's endpoints.
+
+![Swagger UI](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/swagger-ui.png)
+
+## API Authentication
+
+All requests to the API endpoints under `/api/` require authentication via an API key. You must include this API key in the request header as follows:
+
+- **Header Name**: `XPNSR-API-KEY`
+- **Sample API Key for Testing**: `c779c66a194f4ddfbc22a9e2dacb5835`
+
 ## Endpoints
 
 ### Bills API
@@ -212,6 +225,9 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
         }
       }
       ```
+  - `401 Unauthorized`: Unauthorized access.
+  - `400 Invalid pagination parameters`: If the pagination parameters are invalid.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Get Bill by ID
 - **GET** `/api/bills/{id}`
@@ -222,10 +238,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns the details of the requested bill.
     - **Content-Type**: `application/json`
     - **Body**: Detailed information about the bill identified by the provided ID.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested bill does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Create Bill
-
 - **POST** `/api/bills`
 - **Description**: Creates a new bill record in the system.
 - **Request Body** (application/json): 
@@ -256,9 +273,12 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
         }
       }
       ```
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `404 Category not found`: If the specified category does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Update Bill
-
 - **PUT** `/api/bills/{id}`
 - **Description**: Updates an existing bill in the system.
 - **Path Parameters**:
@@ -278,23 +298,25 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Bill updated successfully. Returns the updated bill details.
     - **Content-Type**: `application/json`
     - **Body**: Contains the updated bill information.
-  - `404 Not Found`: If the requested bill does not exist.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `404 Bill or category not found`: If the specified bill or category does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Delete Bill
-
 - **DELETE** `/api/bills/{id}`
 - **Description**: Deletes a bill from the system.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the bill to be deleted.
 - **Responses**:
   - `204 No Content`: Bill deleted successfully.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested bill does not exist.
-
+  - `500 Internal Server Error`: If there is an internal server error.
 
 ### Budgets API
 
 #### Get All Budgets
-
 - **GET** `/api/budgets`
 - **Description**: Retrieves a paginated list of all budgets. Allows sorting and paging through budgets.
 - **Query Parameters**: Similar to "Get All Bills".
@@ -302,9 +324,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns a paginated list of budgets.
     - **Content-Type**: `application/hal+json`
     - **Body**: Similar structure to the bills endpoint, adapted for budgets.
+  - `401 Unauthorized`: Unauthorized access.
+  - `400 Invalid pagination parameters`: If the pagination parameters are invalid.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Get Budget by ID
-
 - **GET** `/api/budgets/{id}`
 - **Description**: Retrieves a specific budget by its ID.
 - **Path Parameters**:
@@ -313,10 +337,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns the details of the requested budget.
     - **Content-Type**: `application/json`
     - **Body**: Detailed information about the budget identified by the provided ID.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested budget does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Create Budget
-
 - **POST** `/api/budgets`
 - **Description**: Creates a new budget record in the system.
 - **Request Body** (application/json):
@@ -337,9 +362,12 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `201 Created`: Budget created successfully. Returns the created budget details.
     - **Content-Type**: `application/json`
     - **Body**: Similar to the bill creation response, adapted for budgets.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `404 Category or user not found`: If the specified category or user does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Update Budget
-
 - **PUT** `/api/budgets/{id}`
 - **Description**: Updates an existing budget in the system.
 - **Path Parameters**:
@@ -361,23 +389,27 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Budget updated successfully. Returns the updated budget details.
     - **Content-Type**: `application/json`
     - **Body**: Contains the updated budget information.
-  - `404 Not Found`: If the requested budget does not exist.
+  - `400 Invalid input data`: If the input data is invalid.
+
+
+  - `401 Unauthorized`: Unauthorized access.
+  - `404 Budget or category or user not found`: If the specified budget, category, or user does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Delete Budget
-
 - **DELETE** `/api/budgets/{id}`
 - **Description**: Deletes a budget from the system.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the budget to be deleted.
 - **Responses**:
   - `204 No Content`: Budget deleted successfully.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested budget does not exist.
-
+  - `500 Internal Server Error`: If there is an internal server error.
 
 ### Categories API
 
 #### Get All Categories
-
 - **GET** `/api/categories`
 - **Description**: Retrieves a list of all categories, supporting pagination.
 - **Query Parameters**: Similar to "Get All Bills".
@@ -385,9 +417,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns a list of categories.
     - **Content-Type**: `application/hal+json`
     - **Body**: Similar structure to the bills endpoint, adapted for categories.
+  - `401 Unauthorized`: Unauthorized access.
+  - `400 Invalid pagination parameters`: If the pagination parameters are invalid.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Get Category by ID
-
 - **GET** `/api/categories/{id}`
 - **Description**: Retrieves a specific category by its ID.
 - **Path Parameters**:
@@ -396,10 +430,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns the details of the requested category.
     - **Content-Type**: `application/json`
     - **Body**: Detailed information about the category identified by the provided ID.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested category does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Create Category
-
 - **POST** `/api/categories`
 - **Description**: Adds a new category to the system.
 - **Request Body** (application/json):
@@ -418,9 +453,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `201 Created`: Category created successfully. Returns the created category details.
     - **Content-Type**: `application/json`
     - **Body**: Similar to the bill creation response, adapted for categories.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Update Category
-
 - **PUT** `/api/categories/{id}`
 - **Description**: Updates an existing category in the system.
 - **Path Parameters**:
@@ -440,23 +477,25 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Category updated successfully. Returns the updated category details.
     - **Content-Type**: `application/json`
     - **Body**: Contains the updated category information.
-  - `404 Not Found`: If the requested category does not exist.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `404 Category not found`: If the requested category does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Delete Category
-
 - **DELETE** `/api/categories/{id}`
 - **Description**: Deletes a category from the system.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the category to be deleted.
 - **Responses**:
   - `204 No Content`: Category deleted successfully.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested category does not exist.
-
+  - `500 Internal Server Error`: If there is an internal server error.
 
 ### Users API
 
 #### Get All Users
-
 - **GET** `/api/users`
 - **Description**: Retrieves a paginated list of users. Supports sorting and paging.
 - **Query Parameters**: Similar to "Get All Bills".
@@ -464,9 +503,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns a list of users.
     - **Content-Type**: `application/hal+json`
     - **Body**: Adapt the structure to users, including relevant user fields.
+  - `401 Unauthorized`: Unauthorized access.
+  - `400 Invalid pagination parameters`: If the pagination parameters are invalid.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Get User by ID
-
 - **GET** `/api/users/{id}`
 - **Description**: Retrieves a specific user by their ID.
 - **Path Parameters**:
@@ -475,10 +516,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns the details of the requested user.
     - **Content-Type**: `application/json`
     - **Body**: Detailed information about the user identified by the provided ID.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested user does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Create User
-
 - **POST** `/api/users`
 - **Description**: Registers a new user in the system.
 - **Request Body** (application/json):
@@ -499,9 +541,12 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `201 Created`: User created successfully. Includes the user's details.
     - **Content-Type**: `application/json`
     - **Body**: Returns the newly created user's details, excluding sensitive information like the password hash.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `409 User already exists`: If the user already exists.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Update User
-
 - **PUT** `/api/users/{id}`
 - **Description**: Updates an existing user in the system.
 - **Path Parameters**:
@@ -522,23 +567,26 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: User updated successfully. Returns the updated user details.
     - **Content-Type**: `application/json`
     - **Body**: Contains the updated user information.
-  - `404 Not Found`: If the requested user does not exist.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `404 User not found`: If the requested user does not exist.
+  - `409 User already exists`: If the user already exists.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Delete User
-
 - **DELETE** `/api/users/{id}`
 - **Description**: Deletes a user from the system.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the user to be deleted.
 - **Responses**:
   - `204 No Content`: User deleted successfully.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested user does not exist.
-
+  - `500 Internal Server Error`: If there is an internal server error.
 
 ### Transactions API
 
 #### Get All Transactions
-
 - **GET** `/api/transactions`
 - **Description**: Retrieves a paginated list of transactions. Allows sorting and paging.
 - **Query Parameters**: Similar to "Get All Bills".
@@ -546,9 +594,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns a paginated list of transactions.
     - **Content-Type**: `application/hal+json`
     - **Body**: Adapted structure for transactions, including relevant fields.
+  - `401 Unauthorized`: Unauthorized access.
+  - `400 Invalid pagination parameters`: If the pagination parameters are invalid.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Get Transaction by ID
-
 - **GET** `/api/transactions/{id}`
 - **Description**: Retrieves a specific transaction by its ID.
 - **Path Parameters**:
@@ -557,10 +607,13 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Successfully returns the details of the requested transaction.
     - **Content-Type**: `application/json`
     - **Body**: Detailed information about the transaction identified by the provided ID.
+  - `401 Unauthorized`:
+
+ Unauthorized access.
   - `404 Not Found`: If the requested transaction does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Create Transaction
-
 - **POST** `/api/transactions`
 - **Description**: Records a new transaction in the system.
 - **Request Body** (application/json):
@@ -584,9 +637,11 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `201 Created`: Transaction added successfully. Returns the details of the added transaction.
     - **Content-Type**: `application/json`
     - **Body**: Similar to the bill creation response, adapted for transactions.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Update Transaction
-
 - **PUT** `/api/transactions/{id}`
 - **Description**: Updates an existing transaction in the system.
 - **Path Parameters**:
@@ -611,25 +666,27 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   - `200 OK`: Transaction updated successfully. Returns the updated transaction details.
     - **Content-Type**: `application/json`
     - **Body**: Contains the updated transaction information.
-  - `404 Not Found`: If the requested transaction does not exist.
+  - `400 Invalid input data`: If the input data is invalid.
+  - `401 Unauthorized`: Unauthorized access.
+  - `404 Transaction not found`: If the requested transaction does not exist.
+  - `500 Internal Server Error`: If there is an internal server error.
 
 #### Delete Transaction
-
 - **DELETE** `/api/transactions/{id}`
 - **Description**: Deletes a transaction from the system.
 - **Path Parameters**:
   - `id` (required): The unique identifier of the transaction to be deleted.
 - **Responses**:
   - `204 No Content`: Transaction deleted successfully.
+  - `401 Unauthorized`: Unauthorized access.
   - `404 Not Found`: If the requested transaction does not exist.
-
+  - `500 Internal Server Error`: If there is an internal server error.
 
 ---
 
 ## Schemas
 
 ### UserDTO
-
 ```json
 {
   "type": "object",
@@ -658,6 +715,7 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   }
 }
 ```
+
 ### TransactionDTO
 ```json
 {
@@ -724,7 +782,7 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
 }
 ```
 
-###  CategoryDTO
+### CategoryDTO
 ```json
 {
   "type": "object",
@@ -758,6 +816,7 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   }
 }
 ```
+
 ### BudgetDTO
 ```json
 {
@@ -797,8 +856,8 @@ This documentation outlines the RESTful API developed using Spring Boot and Spri
   }
 }
 ```
-### BillDTO
 
+### BillDTO
 ```json
 {
   "type": "object",
