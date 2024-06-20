@@ -559,13 +559,13 @@ In this API, a custom URL converter handles the `transactionType` parameter for 
 1. **Monthly Report Endpoint (`/api/reports/monthly-{transactionType}`)**
    - **Parameter:** `{transactionType}`
    - **Type:** TransactionType (Enum)
-   - **Converter Used:** `StringToTransactionTypeConverter`
+   - **Converter Used:** `TransactionTypeConverter`
    - **Reason:** Ensures only valid enum values are accepted.
 
 2. **Yearly Report Endpoint (`/api/reports/yearly-{transactionType}`)**
    - **Parameter:** `{transactionType}`
    - **Type:** TransactionType (Enum)
-   - **Converter Used:** `StringToTransactionTypeConverter`
+   - **Converter Used:** `TransactionTypeConverter`
    - **Reason:** Ensures the parameter maps correctly to a valid enum value.
 
 **Trade-offs and Considerations:**
