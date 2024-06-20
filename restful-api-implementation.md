@@ -534,7 +534,50 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+### URL Converters
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you used URL converters</strong>
+</summary>
+<blockquote>
+Write a short rationale of how URL converters are used, including your thoughts on the possible trade-offs. Go through all URL parameters in your API and describe whether they use a converter, what property is used for converting, or why it's not using a converter.
+</blockquote>
+</details>
+
+---
+
+:pencil2: 
+In this API, a custom URL converter handles the `transactionType` parameter for the monthly and yearly report endpoints. The `StringToTransactionTypeConverter` ensures string values in the URL (EARNING or EXPENSE) are correctly mapped to the `TransactionType` enum.
+
+**Custom Converter Implementation:**
+- **Converter Class:** `StringToTransactionTypeConverter`
+- **Configuration:** Registered in Spring via `WebConfig`.
+
+**URL Parameters:**
+
+1. **Monthly Report Endpoint (`/api/reports/monthly-{transactionType}`)**
+   - **Parameter:** `{transactionType}`
+   - **Type:** TransactionType (Enum)
+   - **Converter Used:** `StringToTransactionTypeConverter`
+   - **Reason:** Ensures only valid enum values are accepted.
+
+2. **Yearly Report Endpoint (`/api/reports/yearly-{transactionType}`)**
+   - **Parameter:** `{transactionType}`
+   - **Type:** TransactionType (Enum)
+   - **Converter Used:** `StringToTransactionTypeConverter`
+   - **Reason:** Ensures the parameter maps correctly to a valid enum value.
+
+**Trade-offs and Considerations:**
+
+**Advantages:**
+- **Type Safety:** Validates `transactionType` as a `TransactionType` enum, reducing errors.
+- **Code Clarity:** Simplifies controller logic by handling conversion separately.
+
+**Trade-offs:**
+- **Initial Setup:** Additional setup to create and register the converter.
+- **Flexibility:** Strict enforcement of valid enum values might limit flexibility.
+
 
 ---
 
