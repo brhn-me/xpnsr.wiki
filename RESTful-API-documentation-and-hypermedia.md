@@ -904,19 +904,22 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 #### Custom Link Relations
 
-Our API introduces a few custom link relations to better describe the relationships specific to our domain concerning financial transactions, budgets, bills, and categories. These custom relations are:
+Our API uses custom link relations to accurately represent domain-specific relationships in financial transactions, budgets, bills, and categories. These custom relations include:
 
-- `primaryCategory` and `secondaryCategory`: These relations are used to link a `Transaction` to its categorized spending or income sources. The standard set doesn't offer relations that accurately represent the hierarchical nature of our categorization system, especially where transactions might span multiple categories.
-- `parentCategory`: This relation links a `Category` to its parent in the case of nested categories, providing a clear path for navigating category hierarchies. This specific relation is essential for understanding the structure of categories within the application and does not have a direct counterpart in the standard set.
+- **`primaryCategory` and `secondaryCategory`**: Link a `Transaction` to its main and additional categories. Standard link relations do not adequately represent this hierarchical categorization.
+- **`parentCategory`**: Links a `Category` to its parent, essential for navigating nested categories.
+- **`userTransactions`, `userBills`, and `userBudgets`**: Link a `User` to their associated transactions, bills, and budgets, facilitating user-centric navigation.
+
+These custom relations fill gaps left by standard IANA link relations, providing clarity and precision in our domain.
 
 #### Achieving Connectedness
 
-Connectedness in our API is achieved by ensuring that each resource response includes hypermedia links not only to itself (`self` relation) but also to related resources and actions. This approach allows clients to navigate the API dynamically, discovering available resources and actions without prior knowledge of the API's structure. Here’s how connectedness is manifested:
+Connectedness in our API is ensured by including hypermedia links in each resource response, facilitating dynamic navigation and discovery:
 
-- **Navigational Links:** Resources include links to related entities and collections, enabling clients to explore related data intuitively. For example, a `User` resource includes links to their `transactions`, `bills`, and `budgets`, allowing clients to navigate the API from a user-centric viewpoint.
+- **Navigational Links**: Enable intuitive exploration of related data, such as linking `User` resources to their transactions, bills, and budgets.
+- **Actionable Links**: Present context-specific actions (e.g., update, delete) to guide clients on possible operations.
+- **Self-Discovery**: Custom and standard hypermedia links allow clients to understand the API structure and relationships, promoting a discoverable and explorable API.
 
-- **Actionable Links:** Beyond navigational links, our API includes links that represent actions that can be performed, such as updating or deleting a resource. These links are presented contextually, where applicable, to guide clients on possible next steps.
-- **Self-Discovery:** The use of hypermedia links, particularly with custom relations tailored to our domain, enables a level of self-discovery for clients. By following links, clients can understand the API's structure and relationships between resources, promoting a discoverable and explorable API landscape.
 
 
 ---
