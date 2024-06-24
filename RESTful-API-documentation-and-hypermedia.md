@@ -66,7 +66,6 @@ Include a state diagram of your application, with all the application states. Ea
 ---
 
 ### Introduction to HATEOAS in the API
-
 The API uses the HATEOAS principle to make the API self-discoverable. It returns relevant hypermedia links with each response, allowing clients to navigate the available actions and resources without prior knowledge of the API structure. This document details the hypermedia implementation for each entity: `Budget`, `Category`, `Transaction`, `User`, and `Bill`.
 
 ### Hypermedia Implementation
@@ -116,6 +115,7 @@ The API uses the HATEOAS principle to make the API self-discoverable. It returns
   - `category`: Link to the associated category.
 
 ![](https://github.com/brhn-me/xpnsr/blob/main/wiki/images/PWP.hypermedia.diagram.png)
+![no image](https://github.com/brhn-me/xpnsr/assets/65423671/72e4a643-6c77-445f-bc4b-76cfac6ab725)
 
 ### Navigating the API
 
