@@ -56,7 +56,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 <img src="uploads/448d6edbd82d4784e9aff04dcbb1c60c/Forum_state_diagram.png"></img>
 
-![HM](https://github.com/brhn-me/xpnsr/assets/65423671/50797e55-481d-4dd8-ad36-1db11b02f78b)
+![HM](https://github.com/brhn-me/xpnsr/assets/65423671/72e4a643-6c77-445f-bc4b-76cfac6ab725)
 
 
 </bloquote>
